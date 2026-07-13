@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register Employee PPE Sensor - SmartWear</title>
+    <link rel="stylesheet" href="css/bind_employee_wristband.css">
+</head>
+<body>
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">
+                <div class="sidebar-logo-icon"><img src="icons/smartWear_logo.png" alt="Logo"></div>
+                <div class="sidebar-logo-text">
+                    <div class="sidebar-title">SMART WEAR</div>
+                    <div class="sidebar-subtitle">Admin Dashboard</div>
+                </div>
+            </div>
+        </div>
+        <div class="sidebar-menu">
+            <a href="#" class="menu-item" data-page="dashboard.html" onclick="navigateTo('dashboard.html'); return false;">
+                <img src="icons/sidebar_dashboard_icon.png" alt="Dashboard" class="menu-item-icon"><span>Dashboard</span>
+            </a>
+            <a href="#" class="menu-item active" data-page="employee_management.html" onclick="navigateTo('employee_management.html'); return false;">
+                <img src="icons/sidebar_employee_icon.png" alt="Users" class="menu-item-icon"><span>Crew Directory</span>
+            </a>
+            <a href="#" class="menu-item" data-page="ppe_management.html" onclick="navigateTo('ppe_management.html'); return false;">
+                <img src="icons/sidebar_ppe_icon.png" alt="PPE" class="menu-item-icon"><span>Kitchen Gear</span>
+            </a>
+            <a href="#" class="menu-item" data-page="detection_monitoring.html" onclick="navigateTo('detection_monitoring.html'); return false;">
+                <img src="icons/sidebar_scanner_icon.png" alt="Detection" class="menu-item-icon"><span>Gear Scanner</span>
+            </a>
+                <img src="icons/washing-hand.png" alt="PPE Sensor" class="menu-item-icon">
+                <span>Handwashing Log</span>
+            </a>
+        </div>
+        <div class="sidebar-footer">
+            <button class="logout-btn" onclick="window.location.href='loginpage.html'">
+                <img src="icons/logout_icon.png" alt="Logout" class="logout-icon"><span>Logout</span>
+            </button>
+        </div>
+    </div>
+
+    <div class="main-wrapper" id="mainWrapper">
+        <!-- Page Header -->
+        <div class="page-header">
+            <img src="icons/back_icon.png" alt="Back" class="back-btn" onclick="navigateTo('employee_management.html')">
+            <div class="header-content">
+                <h1 class="page-title">Add New Employee</h1>
+                <p class="employee-info">Employee: [New Employee] | ID: ---</p>
+            </div>
+        </div>
+
+        <div class="content-grid">
+            <!-- ===== LEFT COLUMN ===== -->
+            <div class="left-column">
+
+                <!-- Basic Information -->
+                <div class="form-card">
+                    <div class="card-header">
+                        <div class="card-icon card-icon-blue">
+                            <img src="icons/information_icon.png" alt="User">
+                        </div>
+                        <h2 class="card-title">Basic Information</h2>
+                    </div>
+
+                    <!-- Auto-generated Employee ID -->
+                    <div class="form-group">
+                        <label class="form-label">Employee ID <span class="auto-badge">Auto-generated</span></label>
+                        <div class="form-input-id">
+                            <img src="icons/rfid_icon.png" alt="ID" class="id-icon">
+                            <span id="empIdDisplay" class="emp-id-value">---</span>
+                            <span class="id-lock">🔒</span>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Full Name <span class="required">*</span></label>
+                            <input type="text" id="inp-name" class="form-input" placeholder="e.g. Juan Dela Cruz">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Contact Number</label>
+                            <input type="text" id="inp-contact" class="form-input" placeholder="e.g. +63 912 345 6789">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" id="inp-email" class="form-input" placeholder="e.g. juan.delacruz@email.com">
+                    </div>
+                </div>
+
+                <!-- Work Information -->
+                <div class="form-card">
+                    <div class="card-header">
+                        <div class="card-icon card-icon-purple">
+                            <img src="icons/briefcase_icon.png" alt="Work">
+                        </div>
+                        <h2 class="card-title">Work Information</h2>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Job Role</label>
+                        <div class="checkbox-grid">
+                            <div class="checkbox-item"><input type="checkbox" id="role1"><label for="role1">Food Preparation Cook</label></div>
+                            <div class="checkbox-item"><input type="checkbox" id="role2"><label for="role2">Grill Operator</label></div>
+                            <div class="checkbox-item"><input type="checkbox" id="role3"><label for="role3">Dishwasher</label></div>
+                            <div class="checkbox-item"><input type="checkbox" id="role4"><label for="role4">Inventory Handler</label></div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">
+                                <img src="icons/scheduleBlack&white_icon.png" alt="Shift" class="label-icon">
+                                Work Schedule / Shift
+                            </label>
+                            <select id="inp-shift" class="form-input">
+                                <option value="">-- Select Shift --</option>
+                                <option value="morning">Morning Shift (6:00 AM – 2:00 PM)</option>
+                                <option value="afternoon">Afternoon Shift (2:00 PM – 10:00 PM)</option>
+                                <option value="night">Night Shift (10:00 PM – 6:00 AM)</option>
+                                <option value="split">Split Shift</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">
+                                <img src="icons/calendar_icon.png" alt="Date" class="label-icon">
+                                Hire Date
+                            </label>
+                            <input type="date" id="inp-hiredate" class="form-input">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Work Days</label>
+                        <div class="day-selector">
+                            <div class="day-item"><input type="checkbox" id="day-mon"><label for="day-mon">Mon</label></div>
+                            <div class="day-item"><input type="checkbox" id="day-tue"><label for="day-tue">Tue</label></div>
+                            <div class="day-item"><input type="checkbox" id="day-wed"><label for="day-wed">Wed</label></div>
+                            <div class="day-item"><input type="checkbox" id="day-thu"><label for="day-thu">Thu</label></div>
+                            <div class="day-item"><input type="checkbox" id="day-fri"><label for="day-fri">Fri</label></div>
+                            <div class="day-item"><input type="checkbox" id="day-sat"><label for="day-sat">Sat</label></div>
+                            <div class="day-item"><input type="checkbox" id="day-sun"><label for="day-sun">Sun</label></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Access Control -->
+                <div class="form-card">
+                    <div class="card-header">
+                        <div class="card-icon card-icon-green">
+                            <img src="icons/location_icon.png" alt="Access">
+                        </div>
+                        <h2 class="card-title">Access Control</h2>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Authorized Kitchen Zones <span class="required">*</span></label>
+                        <div class="checkbox-grid">
+                            <div class="checkbox-item"><input type="checkbox" id="zone1"><label for="zone1">Raw Food Preparation Area</label></div>
+                            <div class="checkbox-item"><input type="checkbox" id="zone2"><label for="zone2">Cooking / Grill Area</label></div>
+                            <div class="checkbox-item"><input type="checkbox" id="zone3"><label for="zone3">Ready-to-Eat Assembly</label></div>
+                            <div class="checkbox-item"><input type="checkbox" id="zone4"><label for="zone4">Cold Storage Area</label></div>
+                        </div>
+                        <div class="hint-text">Checkboxes based on role</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Required PPE Assignment</label>
+                        <div class="checkbox-grid">
+                            <div class="checkbox-item"><input type="checkbox" id="ppe1"><label for="ppe1">Hairnet</label></div>
+                            <div class="checkbox-item"><input type="checkbox" id="ppe2"><label for="ppe2">Face Mask</label></div>
+                            <div class="checkbox-item"><input type="checkbox" id="ppe3"><label for="ppe3">Gloves</label></div>
+                            <div class="checkbox-item"><input type="checkbox" id="ppe4"><label for="ppe4">Apron</label></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== RIGHT COLUMN ===== -->
+            <div class="right-column">
+
+                <!-- PPE Sensor Registration -->
+                <div class="wristband-card">                            
+                    <div class="card-header">
+                        <div class="card-icon card-icon-orange">
+                            <img src="icons/wristband_icon.png" alt="PPE Sensor">
+                        </div>
+                        <h2 class="card-title">PPE Registration</h2>
+                    </div>
+
+                    <div class="wristband-visual">
+                        <div class="wristband-icon-large">
+                            <img src="icons/rfid_icon.png" alt="RFID">
+                        </div>
+                        <div class="wristband-status">
+                            <span class="status-dot status-red"></span>
+                            <span class="status-text">Not Registered</span>
+                        </div>
+                    </div>
+
+                    <div class="rfid-info">
+                        <div class="rfid-label">RFID Card ID</div>
+                        <div class="rfid-display">
+                            <input type="text" id="rfidDisplayMain" class="rfid-input" placeholder="No card detected" readonly>
+                        </div>
+                    </div>
+
+                    <div class="status-toggle">
+                        <div class="radio-option">
+                            <input type="radio" id="status-not-bound" name="rfid-status" checked>
+                            <label for="status-not-bound"><span class="radio-icon">⚠</span> Not Registered</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="status-bound" name="rfid-status">
+                            <label for="status-bound"><span class="radio-icon">✓</span> Registered</label>
+                        </div>
+                    </div>
+
+                    <button class="bind-btn" onclick="openBindingModal()">
+                        <img src="icons/rfid_icon.png" alt="Register">
+                        Register PPE Sensor Now
+                    </button>
+                    <div class="bind-note">Tap RFID card on scanner to register</div>
+                </div>
+
+                <!-- Quick Guide -->
+                <div class="guide-card">
+                    <h3 class="guide-title">Quick Guide</h3>
+                    <div class="guide-steps">
+                        <div class="guide-step"><div class="guide-number">1</div><div class="guide-text">Employee ID is auto-generated</div></div>
+                        <div class="guide-step"><div class="guide-number">2</div><div class="guide-text">Fill in employee basic information</div></div>
+                        <div class="guide-step"><div class="guide-number">3</div><div class="guide-text">Select work role and schedule</div></div>
+                        <div class="guide-step"><div class="guide-number">4</div><div class="guide-text">Assign access zones and PPE</div></div>
+                        <div class="guide-step"><div class="guide-number">5</div><div class="guide-text">Register RFID card / PPE sensor</div></div>
+                        <div class="guide-step"><div class="guide-number">6</div><div class="guide-text">Save and register employee</div></div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="action-card">
+                    <button class="btn btn-primary" onclick="saveEmployee()">
+                        <img src="icons/save2_icon.png" alt="Save">
+                        Save & Register Employee
+                    </button>
+                    <button class="btn btn-secondary" onclick="cancelForm()">Cancel</button>
+                    <a href="#" class="reset-link" onclick="resetForm(); return false;">Reset Form</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Binding Modal -->
+    <div class="modal-overlay" id="bindingModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Register PPE Sensor to Employee</h3>
+                <button class="modal-close" onclick="closeBindingModal()">×</button>
+            </div>
+            <div class="success-message" id="successMessage">✅ PPE Sensor successfully registered!</div>
+
+            <div class="binding-step">
+                <div class="step-header">
+                    <div class="step-circle">1</div>
+                    <div class="step-title">Prepare the RFID Card</div>
+                </div>
+                <div class="step-content">
+                    <div class="step-checkbox">
+                        <input type="checkbox" id="wristband-ready">
+                        <label for="wristband-ready">RFID card and PPE sensor are ready</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="binding-step">
+                <div class="step-header">
+                    <div class="step-circle">2</div>
+                    <div class="step-title">Scan RFID Tag</div>
+                </div>
+                <div class="step-content">
+                    <div class="scanning-area" id="scanningArea">
+                        <img src="icons/rfid_icon.png" alt="Scanning" class="scanning-icon-img">
+                        <div class="scanning-text" id="scanningText">Ready to scan...</div>
+                    </div>
+                    <div class="rfid-input-group">
+                        <label class="rfid-input-label">RFID Card ID</label>
+                        <input type="text" class="rfid-input-modal" id="rfidInput" placeholder="RFID-XXXXX" readonly>
+                    </div>
+                    <div class="modal-radio-group">
+                        <div class="radio-item">
+                            <input type="radio" id="modal-not-bound" name="modal-status" checked>
+                            <label for="modal-not-bound" class="s-not-bound">Not Registered</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" id="modal-bound" name="modal-status">
+                            <label for="modal-bound" class="status-bound">✓ Registered</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-buttons">
+                <button class="modal-btn modal-btn-primary" onclick="bindWristband()">
+                    <img src="icons/rfid_icon.png" alt="Register"> Register Now
+                </button>
+                <button class="modal-btn modal-btn-secondary" onclick="rescanRFID()">Re-scan</button>
+                <button class="modal-btn modal-btn-danger" onclick="closeBindingModal()">✕ Cancel</button>
+            </div>  
+        </div>
+    </div>
+
+    <!-- Action Modal -->
+    <div class="modal-overlay" id="actionModal">
+        <div class="action-modal-card">
+            <div class="action-icon" id="actionIcon">
+                <img id="actionIconImg" src="icons/warning_icon.png" alt="Status">
+            </div>
+            <h3 id="actionTitle" class="action-title">Title</h3>
+            <div id="actionBody" class="action-body"></div>
+            <div class="action-buttons">
+                <button class="action-btn action-btn-secondary" id="actionCancelBtn">Cancel</button>
+                <button class="action-btn action-btn-primary" id="actionConfirmBtn">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/bind_employee_wristband.js"></script>
+</body>
+</html>

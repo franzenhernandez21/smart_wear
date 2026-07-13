@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports & Analytics - SmartWear</title>
+    <link rel="stylesheet" href="css/reports_analytics.css">
+</head>
+<body>
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">
+                <div class="sidebar-logo-icon">
+                    <img src="icons/smartWear_logo.png" alt="Logo">
+                </div>
+                <div class="sidebar-logo-text">
+                    <div class="sidebar-title">SMART WEAR</div>
+                    <div class="sidebar-subtitle">Admin Dashboard</div>
+                </div>
+            </div>
+        </div>
+        <div class="sidebar-menu">
+            <a href="#" class="menu-item active" data-page="dashboard.html" onclick="navigateTo('dashboard.html'); return false;">
+                <img src="icons/sidebar_dashboard_icon.png" alt="Dashboard" class="menu-item-icon">
+                <span>Dashboard</span>
+            </a>
+            <a href="#" class="menu-item" data-page="employee_management.html" onclick="navigateTo('employee_management.html'); return false;">
+                <img src="icons/sidebar_employee_icon.png" alt="Users" class="menu-item-icon">
+                <span>Crew Directory</span>
+            </a>
+            <a href="#" class="menu-item" data-page="ppe_management.html" onclick="navigateTo('ppe_management.html'); return false;">
+                <img src="icons/sidebar_ppe_icon.png" alt="PPE" class="menu-item-icon">
+                <span>Kitchen Gear</span>
+            </a>
+            <a href="#" class="menu-item" data-page="detection_monitoring.html" onclick="navigateTo('detection_monitoring.html'); return false;">
+                <img src="icons/sidebar_scanner_icon.png" alt="Detection" class="menu-item-icon">
+                <span>Gear Scanner</span>
+            </a>
+            <a href="#" class="menu-item" data-page="   ComplianceTracking.html" onclick="navigateTo('wristbandComplianceTracking.html'); return false;">
+                <img src="icons/sidebar_watch_icon.png" alt="Wristband" class="menu-item-icon">
+                <span>PPE Sensor Log</span>
+            </a>
+        </div>
+        
+        <div class="sidebar-footer">
+            <button class="logout-btn" onclick="window.location.href='loginpage.html'">
+                <img src="icons/logout_icon.png" alt="Logout" class="logout-icon">
+                <span>Logout</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content Wrapper -->
+    <div class="main-wrapper" id="mainWrapper">
+        <!-- Page Header Bar -->
+        <div class="page-header-bar">
+            <div class="page-header">
+                <img src="icons/back_icon.png" alt="Back" class="back-btn" onclick="goBack()">
+                <div class="header-content">
+                    <h1 class="page-title">Reports & Analytics</h1>
+                    <p class="page-subtitle">Dashboard › Reports</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="content-grid">
+                <!-- LEFT COLUMN -->
+                <div class="left-col">
+                    <!-- Generate New Report -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-icon-badge badge-purple">
+                                <img src="icons/report_icon.png" alt="Report">
+                            </div>
+                            <h2 class="card-title">Generate New Report</h2>
+                        </div>
+
+                        <!-- Report Type -->
+                        <div class="form-block">
+                            <h3 class="subsection-title">Report Type</h3>
+                            <div class="report-types">
+                                <label class="checkbox-item">
+                                    <input type="checkbox" id="daily-compliance">
+                                    <span class="checkmark"></span>
+                                    <span>Daily Compliance Summary</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" id="weekly-performance">
+                                    <span class="checkmark"></span>
+                                    <span>Weekly Performance Report</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" id="monthly-hygiene">
+                                    <span class="checkmark"></span>
+                                    <span>Monthly Hygiene Audit</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" id="individual-employee">
+                                    <span class="checkmark"></span>
+                                    <span>Individual Employee Report</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" id="violation-trend">
+                                    <span class="checkmark"></span>
+                                    <span>Violation Trend Analysis</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" id="ppe-usage">
+                                    <span class="checkmark"></span>
+                                    <span>PPE Usage Report</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" id="zone-compliance">
+                                    <span class="checkmark"></span>
+                                    <span>Zone-Based Compliance</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Date Range -->
+                        <div class="form-block">
+                            <h3 class="subsection-title">Date Range</h3>
+                            <div class="date-buttons">
+                                <button class="date-btn active">Today</button>
+                                <button class="date-btn">This Month</button>
+                                <button class="date-btn">Custom</button>
+                            </div>
+                            <div class="date-inputs">
+                                <div class="date-input-group">
+                                    <label class="input-label">From</label>
+                                    <input type="date" class="form-input" id="dateFrom">
+                                </div>
+                                <div class="date-input-group">
+                                    <label class="input-label">To</label>
+                                    <input type="date" class="form-input" id="dateTo">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Filters -->
+                        <div class="form-block">
+                            <h3 class="subsection-title">Filters</h3>
+                            <div class="filter-row">
+                                <div class="date-input-group">
+                                    <label class="input-label">Zone</label>
+                                    <select class="form-input" id="filterZone">
+                                        <option>All Zones</option>
+                                        <option>Kitchen Prep</option>
+                                        <option>Packaging</option>
+                                        <option>Storage</option>
+                                    </select>
+                                </div>
+                                <div class="date-input-group">
+                                    <label class="input-label">Shift</label>
+                                    <select class="form-input" id="filterShift">
+                                        <option>All Shifts</option>
+                                        <option>Morning</option>
+                                        <option>Afternoon</option>
+                                        <option>Night</option>
+                                    </select>
+                                </div>
+                                <div class="date-input-group">
+                                    <label class="input-label">Employee</label>
+                                    <select class="form-input" id="filterEmployee">
+                                        <option>All Employees</option>
+                                    </select>
+                                </div>
+                                <div class="date-input-group">
+                                    <label class="input-label">PPE Type</label>
+                                    <select class="form-input" id="filterPPE">
+                                        <option>All Types</option>
+                                        <option>Gloves</option>
+                                        <option>Hairnet</option>
+                                        <option>Mask</option>
+                                        <option>Apron</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Generate Button -->
+                        <button class="generate-btn" id="generateBtn">
+                            <img src="icons/add_icon.png" alt="Generate">
+                            Generate Report
+                        </button>
+                    </div>
+
+                    <!-- Recent Reports -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-icon-badge badge-blue">
+                                <img src="icons/report_icon.png" alt="Recent">
+                            </div>
+                            <h2 class="card-title">Recent Reports</h2>
+                            <span class="table-meta">Last 30 days</span>
+                        </div>
+
+                        <div class="table-scroll">
+                            <table class="reports-table">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Report Name</th>
+                                        <th>Type</th>
+                                        <th>Date Range</th>
+                                        <th>Generated On</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="reportsTableBody">
+                                    <tr data-report-id="1">
+                                        <td><span class="row-num">1</span></td>
+                                        <td><span class="report-name">Employee Summary</span></td>
+                                        <td><span class="type-tag">Daily</span></td>
+                                        <td>Nov 6 – Nov 11</td>
+                                        <td>2024-11-11 20:40</td>
+                                        <td>
+                                            <div class="action-icons">
+                                                <button class="icon-btn view-btn" title="View">
+                                                    <img src="icons/viewEye_icon.png" alt="View">
+                                                </button>
+                                                <button class="icon-btn download-btn" title="Download">
+                                                    <img src="icons/download_icon.png" alt="Download">
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr data-report-id="2">
+                                        <td><span class="row-num">2</span></td>
+                                        <td><span class="report-name">PPE Usage Report</span></td>
+                                        <td><span class="type-tag type-weekly">Weekly</span></td>
+                                        <td>Nov 1 – Nov 7</td>
+                                        <td>2024-11-07 08:00</td>
+                                        <td>
+                                            <div class="action-icons">
+                                                <button class="icon-btn view-btn" title="View">
+                                                    <img src="icons/viewEye_icon.png" alt="View">
+                                                </button>
+                                                <button class="icon-btn download-btn" title="Download">
+                                                    <img src="icons/download_icon.png" alt="Download">
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr data-report-id="3">
+                                        <td><span class="row-num">3</span></td>
+                                        <td><span class="report-name">Zone Compliance Audit</span></td>
+                                        <td><span class="type-tag type-monthly">Monthly</span></td>
+                                        <td>Oct 1 – Oct 31</td>
+                                        <td>2024-11-01 09:00</td>
+                                        <td>
+                                            <div class="action-icons">
+                                                <button class="icon-btn view-btn" title="View">
+                                                    <img src="icons/viewEye_icon.png" alt="View">
+                                                </button>
+                                                <button class="icon-btn download-btn" title="Download">
+                                                    <img src="icons/download_icon.png" alt="Download">
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT COLUMN -->
+                <div class="right-col">
+                    <!-- Scheduled Reports -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-icon-badge badge-green">
+                                <img src="icons/calendarBlack_icon.png" alt="Schedule">
+                            </div>
+                            <h2 class="card-title">Scheduled Reports</h2>
+                        </div>
+
+                        <div class="schedule-list" id="scheduleList">
+                            <div class="schedule-item" data-sched-id="1">
+                                <div class="schedule-icon daily-icon">
+                                    <img src="icons/dailySum_icon.png" alt="Daily">
+                                </div>
+                                <div class="schedule-info">
+                                    <div class="schedule-name">Daily Summary</div>
+                                    <div class="schedule-time">Auto-generated at 11:59 PM</div>
+                                </div>
+                                <span class="schedule-badge active-badge">Active</span>
+                            </div>
+                            <div class="schedule-item" data-sched-id="2">
+                                <div class="schedule-icon weekly-icon">
+                                    <img src="icons/calendarBlack_icon.png" alt="Weekly">
+                                </div>
+                                <div class="schedule-info">
+                                    <div class="schedule-name">Weekly Report</div>
+                                    <div class="schedule-time">Every Monday at 8:00 AM</div>
+                                </div>
+                                <span class="schedule-badge active-badge">Active</span>
+                            </div>
+                        </div>
+
+                        <button class="schedule-btn" id="scheduleBtn">
+                            <img src="icons/add_icon.png" alt="Add">
+                            Schedule New Report
+                        </button>
+                    </div>
+
+                    <!-- Quick Stats -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-icon-badge badge-orange">
+                                <img src="icons/stat_rate2_icon.png" alt="Stats">
+                            </div>
+                            <h2 class="card-title">Quick Stats</h2>
+                        </div>
+                        <div class="quick-stats">
+                            <div class="qs-item">
+                                <div class="qs-icon qs-blue">
+                                    <img src="icons/report_icon.png" alt="Reports">
+                                </div>
+                                <div class="qs-info">
+                                    <div class="qs-value">3</div>
+                                    <div class="qs-label">Reports This Month</div>
+                                </div>
+                            </div>
+                            <div class="qs-item">
+                                <div class="qs-icon qs-green">
+                                    <img src="icons/check_icon.png" alt="Compliance">
+                                </div>
+                                <div class="qs-info">
+                                    <div class="qs-value">94%</div>
+                                    <div class="qs-label">Avg Compliance Rate</div>
+                                </div>
+                            </div>
+                            <div class="qs-item">
+                                <div class="qs-icon qs-amber">
+                                    <img src="icons/warning2_icon.png" alt="Violations">
+                                </div>
+                                <div class="qs-info">
+                                    <div class="qs-value">16</div>
+                                    <div class="qs-label">Violations This Week</div>
+                                </div>
+                            </div>
+                            <div class="qs-item">
+                                <div class="qs-icon qs-purple">
+                                    <img src="icons/calendarBlack_icon.png" alt="Scheduled">
+                                </div>
+                                <div class="qs-info">
+                                    <div class="qs-value">2</div>
+                                    <div class="qs-label">Scheduled Auto-Reports</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/report_analytics.js"></script>
+</body>
+</html>

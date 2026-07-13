@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PPE Replacement Alerts - SmartWear</title>
+    <link rel="stylesheet" href="css/ppe_replacement_alert.css">
+</head>
+<body>
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">
+                <div class="sidebar-logo-icon">
+                    <img src="icons/smartWear_logo.png" alt="Logo">
+                </div>
+                <div class="sidebar-logo-text">
+                    <div class="sidebar-title">SMART WEAR</div>
+                    <div class="sidebar-subtitle">Admin Dashboard</div>
+                </div>
+            </div>
+        </div>
+        <div class="sidebar-menu">
+            <a href="#" class="menu-item" data-page="dashboard.html" onclick="navigateTo('dashboard.html'); return false;">
+                <img src="icons/sidebar_dashboard_icon.png" alt="Dashboard" class="menu-item-icon">
+                <span>Dashboard</span>
+            </a>
+            <a href="#" class="menu-item" data-page="employee_management.html" onclick="navigateTo('employee_management.html'); return false;">
+                <img src="icons/sidebar_employee_icon.png" alt="Users" class="menu-item-icon">
+                <span>Crew Directory</span>
+            </a>
+            <a href="#" class="menu-item" data-page="ppe_management.html" onclick="navigateTo('ppe_management.html'); return false;">
+                <img src="icons/sidebar_ppe_icon.png" alt="PPE" class="menu-item-icon">
+                <span>Kitchen Gear</span>
+            </a>
+            <a href="#" class="menu-item" data-page="detection_monitoring.html" onclick="navigateTo('detection_monitoring.html'); return false;">
+                <img src="icons/sidebar_scanner_icon.png" alt="Detection" class="menu-item-icon">
+                <span>Gear Scanner</span>
+            </a>
+            <a href="#" class="menu-item active" data-page="wristbandComplianceTracking.html" onclick="navigateTo('wristbandComplianceTracking.html'); return false;">
+                <img src="icons/sidebar_watch_icon.png" alt="Wristband" class="menu-item-icon">
+                <span>PPE Sensor Log</span>
+            </a>
+        </div>
+        
+        <div class="sidebar-footer">
+            <button class="logout-btn" onclick="window.location.href='loginpage.html'">
+                <img src="icons/logout_icon.png" alt="Logout" class="logout-icon">
+                <span>Logout</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content Wrapper -->
+    <div class="main-wrapper" id="mainWrapper">
+        <!-- Page Header Bar -->
+        <div class="page-header-bar">
+            <div class="page-header">
+                <img src="icons/back_icon.png" alt="Back" class="back-btn" onclick="goBack()">
+                <div class="header-content">
+                    <h1 class="page-title">PPE Replacement Alerts</h1>
+                    <p class="page-subtitle">Dashboard › Station › Alerts</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Filters Row -->
+            <div class="filters-row">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Search by name, RFID, or type...">
+                </div>
+                <div class="filters-group">
+                    <select class="filter-select" id="typeFilter">
+                        <option value="">All PPE Types</option>
+                        <option value="gloves">Gloves</option>
+                        <option value="hairnet">Hairnet</option>
+                        <option value="mask">Face Mask</option>
+                        <option value="apron">Apron</option>
+                    </select>
+                    <select class="filter-select" id="sortFilter">
+                        <option value="type">Sort by Type</option>
+                        <option value="date">Sort by Due Date</option>
+                        <option value="station">Sort by Station</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Approaching Replacement Section -->
+            <div class="alert-section">
+                <div class="section-header header-warning">
+                    <div class="section-header-icon warn-icon">
+                        <img src="icons/warning2_icon.png" alt="Warning">
+                    </div>
+                    <span class="section-title-text">Approaching Replacement</span>
+                    <span class="section-sub">Within 7 Days</span>
+                    <span class="section-count warn-count">3 items</span>
+                </div>
+
+                <div class="ppe-cards-grid" id="approachingGrid">
+                    <!-- Card 1 -->
+                    <div class="ppe-card" data-type="gloves">
+                        <div class="ppe-card-header">
+                            <div class="ppe-icon ppe-gloves">
+                                <img src="icons/gloves_icon.png" alt="Gloves">
+                            </div>
+                            <div class="ppe-info">
+                                <h3>Gloves</h3>
+                                <div class="ppe-tag">
+                                    <span class="rfid-chip">RFID-456</span>
+                                </div>
+                            </div>
+                            <span class="due-badge due-warning">5 days</span>
+                        </div>
+                        <div class="ppe-details">
+                            <div class="detail-row">
+                                <img src="icons/person_icon.png" alt="Person" class="detail-icon">
+                                <span class="detail-label">Assigned to</span>
+                                <span class="detail-value">Jane Doe</span>
+                            </div>
+                            <div class="detail-row">
+                                <img src="icons/location_icon.png" alt="Location" class="detail-icon">
+                                <span class="detail-label">Work Station</span>
+                                <span class="detail-value">Food Prep Line</span>
+                            </div>
+                            <div class="detail-row">
+                                <img src="icons/calendarBlack_icon.png" alt="Date" class="detail-icon">
+                                <span class="detail-label">Distributed</span>
+                                <span class="detail-value">2023-10-15</span>
+                            </div>
+                        </div>
+                        <button class="card-action action-schedule" onclick="scheduleReplacement('RFID-456')">
+                            <img src="icons/calendarBlack_icon.png" alt="Schedule">
+                            Schedule Replacement
+                        </button>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="ppe-card" data-type="gloves">
+                        <div class="ppe-card-header">
+                            <div class="ppe-icon ppe-gloves">
+                                <img src="icons/gloves_icon.png" alt="Gloves">
+                            </div>
+                            <div class="ppe-info">
+                                <h3>Gloves</h3>
+                                <div class="ppe-tag">
+                                    <span class="rfid-chip">RFID-457</span>
+                                </div>
+                            </div>
+                            <span class="due-badge due-urgent">2 days</span>
+                        </div>
+                        <div class="ppe-details">
+                            <div class="detail-row">
+                                <img src="icons/person_icon.png" alt="Person" class="detail-icon">
+                                <span class="detail-label">Assigned to</span>
+                                <span class="detail-value">Sarah Johnson</span>
+                            </div>
+                            <div class="detail-row">
+                                <img src="icons/location_icon.png" alt="Location" class="detail-icon">
+                                <span class="detail-label">Work Station</span>
+                                <span class="detail-value">Food Prep Line</span>
+                            </div>
+                            <div class="detail-row">
+                                <img src="icons/calendarBlack_icon.png" alt="Date" class="detail-icon">
+                                <span class="detail-label">Distributed</span>
+                                <span class="detail-value">2023-10-18</span>
+                            </div>
+                        </div>
+                        <button class="card-action action-schedule" onclick="scheduleReplacement('RFID-457')">
+                            <img src="icons/calendarBlack_icon.png" alt="Schedule">
+                            Schedule Replacement
+                        </button>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="ppe-card" data-type="hairnet">
+                        <div class="ppe-card-header">
+                            <div class="ppe-icon ppe-hairnet">
+                                <img src="icons/hairnet_icon.png" alt="Hairnet">
+                            </div>
+                            <div class="ppe-info">
+                                <h3>Hairnet</h3>
+                                <div class="ppe-tag">
+                                    <span class="rfid-chip">RFID-136</span>
+                                </div>
+                            </div>
+                            <span class="due-badge due-warning">7 days</span>
+                        </div>
+                        <div class="ppe-details">
+                            <div class="detail-row">
+                                <img src="icons/person_icon.png" alt="Person" class="detail-icon">
+                                <span class="detail-label">Assigned to</span>
+                                <span class="detail-value">Juan Smith</span>
+                            </div>
+                            <div class="detail-row">
+                                <img src="icons/location_icon.png" alt="Location" class="detail-icon">
+                                <span class="detail-label">Work Station</span>
+                                <span class="detail-value">Food Prep Line</span>
+                            </div>
+                            <div class="detail-row">
+                                <img src="icons/calendarBlack_icon.png" alt="Date" class="detail-icon">
+                                <span class="detail-label">Distributed</span>
+                                <span class="detail-value">2023-10-12</span>
+                            </div>
+                        </div>
+                        <button class="card-action action-remind" onclick="sendReminder('RFID-136')">
+                            <img src="icons/bell_icon.png" alt="Reminder">
+                            Send Reminder
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Overdue Replacements Section -->
+            <div class="alert-section">
+                <div class="section-header header-urgent">
+                    <div class="section-header-icon urgent-icon">
+                        <img src="icons/overdue_icon.png" alt="Alert">
+                    </div>
+                    <span class="section-title-text">Overdue Replacements</span>
+                    <span class="section-sub urgent-sub">URGENT</span>
+                    <span class="section-count urgent-count">3 items</span>
+                </div>
+
+                <div class="ppe-cards-grid" id="overdueGrid">
+                    <!-- Card 1 -->
+                    <div class="ppe-card ppe-card-overdue" data-type="hairnet">
+                        <div class="ppe-card-header">
+                            <div class="ppe-icon ppe-hairnet">
+                                <img src="icons/hairnet_icon.png" alt="Hairnet">
+                            </div>
+                            <div class="ppe-info">
+                                <h3>Hairnet</h3>
+                                <div class="ppe-tag">
+                                    <span class="rfid-chip">RFID-123</span>
+                                </div>
+                            </div>
+                            <span class="due-badge overdue-badge">+30 days</span>
+                        </div>
+                        <div class="ppe-details">
+                            <div class="detail-row">
+                                <img src="icons/person_icon.png" alt="Person" class="detail-icon">
+                                <span class="detail-label">Assigned to</span>
+                                <span class="detail-value">John Smith</span>
+                            </div>
+                            <div class="detail-row">
+                                <img src="icons/location_icon.png" alt="Location" class="detail-icon">
+                                <span class="detail-label">Work Station</span>
+                                <span class="detail-value">Grill Operations</span>
+                            </div>
+                            <div class="detail-row">
+                                <img src="icons/calendarBlack_icon.png" alt="Date" class="detail-icon">
+                                <span class="detail-label">Distributed</span>
+                                <span class="detail-value">2023-09-15</span>
+                            </div>
+                        </div>
+                        <button class="card-action action-schedule" onclick="scheduleReplacement('RFID-123')">
+                            <img src="icons/calendarBlack_icon.png" alt="Schedule">
+                            Schedule Replacement
+                        </button>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="ppe-card ppe-card-overdue" data-type="gloves">
+                        <div class="ppe-card-header">
+                            <div class="ppe-icon ppe-gloves">
+                                <img src="icons/gloves_icon.png" alt="Gloves">
+                            </div>
+                            <div class="ppe-info">
+                                <h3>Gloves</h3>
+                                <div class="ppe-tag">
+                                    <span class="rfid-chip">RFID-458</span>
+                                </div>
+                            </div>
+                            <span class="due-badge overdue-badge">+30 days</span>
+                        </div>
+                        <div class="ppe-details">
+                            <div class="detail-row">
+                                <img src="icons/person_icon.png" alt="Person" class="detail-icon">
+                                <span class="detail-label">Assigned to</span>
+                                <span class="detail-value">Jane Doe</span>
+                            </div>
+                            <div class="detail-row">
+                                <img src="icons/location_icon.png" alt="Location" class="detail-icon">
+                                <span class="detail-label">Work Station</span>
+                                <span class="detail-value">Food Prep Line</span>
+                            </div>
+                            <div class="detail-row">
+                                <img src="icons/calendarBlack_icon.png" alt="Date" class="detail-icon">
+                                <span class="detail-label">Distributed</span>
+                                <span class="detail-value">2023-09-20</span>
+                            </div>
+                        </div>
+                        <button class="card-action action-confirm" onclick="confirmReplacement('RFID-458')">
+                            <img src="icons/check_icon.png" alt="Confirm">
+                            Confirm Replacement
+                        </button>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="ppe-card ppe-card-overdue" data-type="gloves">
+                        <div class="ppe-card-header">
+                            <div class="ppe-icon ppe-gloves">
+                                <img src="icons/gloves_icon.png" alt="Gloves">
+                            </div>
+                            <div class="ppe-info">
+                                <h3>Gloves</h3>
+                                <div class="ppe-tag">
+                                    <span class="rfid-chip">RFID-124</span>
+                                </div>
+                            </div>
+                            <span class="due-badge overdue-badge">+14 days</span>
+                        </div>
+                        <div class="ppe-details">
+                            <div class="detail-row">
+                                <img src="icons/person_icon.png" alt="Person" class="detail-icon">
+                                <span class="detail-label">Assigned to</span>
+                                <span class="detail-value">Mike Chen</span>
+                            </div>
+                            <div class="detail-row">
+                                <img src="icons/location_icon.png" alt="Location" class="detail-icon">
+                                <span class="detail-label">Work Station</span>
+                                <span class="detail-value">Grill Operations</span>
+                            </div>
+                            <div class="detail-row">
+                                <img src="icons/calendarBlack_icon.png" alt="Date" class="detail-icon">
+                                <span class="detail-label">Distributed</span>
+                                <span class="detail-value">2023-10-01</span>
+                            </div>
+                        </div>
+                        <button class="card-action action-note" onclick="addNote('RFID-124')">
+                            <img src="icons/pencil2_icon.png" alt="Add Note">
+                            Add Note
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="page-footer">
+                <div class="total-count">
+                    <img src="icons/check_icon.png" alt="Check" class="footer-icon">
+                    Total items needing attention: <strong id="totalCount">6</strong>
+                </div>
+                <button class="export-btn" onclick="exportReport()">
+                    <img src="icons/download_icon.png" alt="Export">
+                    Export Alert Report
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/ppe_replacement_alert.js"></script>
+</body>
+</html>

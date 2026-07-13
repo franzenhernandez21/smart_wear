@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartWear Dashboard</title>
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">
+                <div class="sidebar-logo-icon">
+                    <img src="icons/smartWear_logo.png" alt="Logo">
+                </div>
+                <div class="sidebar-logo-text">
+                    <div class="sidebar-title">SMART WEAR</div>
+                    <div class="sidebar-subtitle">Admin Dashboard</div>
+                </div>
+            </div>
+        </div>
+        <div class="sidebar-menu">
+            <a href="#" class="menu-item active" data-page="dashboard.html" onclick="navigateTo('dashboard.html'); return false;">
+                <img src="icons/sidebar_dashboard_icon.png" alt="Dashboard" class="menu-item-icon">
+                <span>Dashboard</span>
+            </a>
+            <a href="#" class="menu-item" data-page="employee_management.html" onclick="navigateTo('employee_management.html'); return false;">
+                <img src="icons/sidebar_employee_icon.png" alt="Users" class="menu-item-icon">
+                <span>Crew Directory</span>
+            </a>
+            <a href="#" class="menu-item" data-page="ppe_management.html" onclick="navigateTo('ppe_management.html'); return false;">
+                <img src="icons/sidebar_ppe_icon.png" alt="PPE" class="menu-item-icon">
+                <span>Kitchen Gear</span>
+            </a>
+            <a href="#" class="menu-item" data-page="detection_monitoring.html" onclick="navigateTo('detection_monitoring.html'); return false;">
+                <img src="icons/washing-hand.png" alt="Detection" class="menu-item-icon">
+                <span>Gear Scanner</span>
+            </a>
+            <a href="#" class="menu-item" data-page="wristbandComplianceTracking.html" onclick="navigateTo('wristbandComplianceTracking.html'); return false;">
+                <img src="icons/washing-hand.png" alt="PPE Sensor" class="menu-item-icon">
+                <span>Handwashing Log</span>
+            </a>
+        </div>
+        <div class="sidebar-footer">
+            <button class="logout-btn" onclick="window.location.href='loginpage.html'">
+                <img src="icons/logout_icon.png" alt="Logout" class="logout-icon">
+                <span>Logout</span>
+            </button>
+        </div>
+    </div>
+
+    <div class="main-wrapper" id="mainWrapper">
+        <header>
+            <div class="welcome">
+                <h1>Welcome, Admin</h1>
+                <p>Here's what's happening with your kitchen today</p>
+            </div>
+            <div class="header-right">
+                <div class="notification">
+                    <img src="icons/bell_icon.png" alt="Notifications">
+                    <span class="notification-badge">3</span>
+                </div>
+                <div class="user-section">
+                    <div class="avatar">
+                        <img src="icons/profile_icon.png" alt="User Avatar">
+                    </div>
+                    <span>Admin User</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <div class="section-title-bar">
+                <h2>Key Performance Indicators</h2>
+            </div>
+
+            <!-- KPI CARDS — IDs unchanged, connected to database -->
+            <div class="kpi-grid">
+                <div class="kpi-card kpi-purple">
+                    <div class="kpi-icon">
+                        <img src="icons/employee_icon.png" alt="Employees">
+                    </div>
+                    <div class="kpi-data">
+                        <div class="kpi-value" id="kpi-total">—</div>
+                        <div class="kpi-label">Total Employees</div>
+                    </div>
+                </div>
+                <div class="kpi-card kpi-teal">
+                    <div class="kpi-icon">
+                        <img src="icons/check_icon.png" alt="Active">
+                    </div>
+                    <div class="kpi-data">
+                        <div class="kpi-value" id="kpi-active">—</div>
+                        <div class="kpi-label">Active Now</div>
+                    </div>
+                </div>
+                <div class="kpi-card kpi-orange">
+                    <div class="kpi-icon">
+                        <img src="icons/warning2_icon.png" alt="Leave">
+                    </div>
+                    <div class="kpi-data">
+                        <div class="kpi-value" id="kpi-onleave">—</div>
+                        <div class="kpi-label">On Leave</div>
+                    </div>
+                </div>
+                <div class="kpi-card kpi-red">
+                    <div class="kpi-icon">
+                        <img src="icons/employee_rank_icon.png" alt="Positions">
+                    </div>
+                    <div class="kpi-data">
+                        <div class="kpi-value" id="kpi-open">—</div>
+                        <div class="kpi-label">Inactive</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-grid-new">
+                <!-- TOP ROW -->
+                <div class="top-row-grid">
+                    <!-- PPE MANAGEMENT CARD -->
+                    <div class="content-card ppe-management-card">
+                        <div class="card-header-with-badge">
+                            <div class="card-header-left">
+                                <div class="card-icon-wrap purple">
+                                    <img src="icons/ppe_icon.png" alt="PPE">
+                                </div>
+                                <div>
+                                    <h3 class="card-title">PPE Management</h3>
+                                    <p class="card-subtitle-small">Kitchen Gear Inventory</p>
+                                </div>
+                            </div>
+                            <span class="badge-purple">Kitchen Gear</span>
+                        </div>
+                        <div class="stats-grid-row">
+                            <div class="stat-box-small">
+                                <div class="stat-number purple" id="ppe-total">—</div>
+                                <div class="stat-label-small">Total Items</div>
+                            </div>
+                            <div class="stat-box-small">
+                                <div class="stat-number green" id="ppe-active">—</div>
+                                <div class="stat-label-small">Active</div>
+                            </div>
+                            <div class="stat-box-small">
+                                <div class="stat-number blue" id="ppe-instock">—</div>
+                                <div class="stat-label-small">In Stock</div>
+                            </div>
+                            <div class="stat-box-small urgent">
+                                <div class="stat-number orange" id="ppe-needsbind">—</div>
+                                <div class="stat-label-small">Needs Sensor</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PPE SENSOR COMPLIANCE CARD (IDs unchanged) -->
+                    <div class="content-card sensor-compliance-card">
+                        <div class="card-header-with-badge">
+                            <div class="card-header-left">
+                                <div class="card-icon-wrap blue">
+                                    <img src="icons/wristband2_icon.png" alt="PPE Sensor">
+                                </div>
+                                <div>
+                                    <h3 class="card-title">PPE Sensor Compliance</h3>
+                                    <p class="card-subtitle-small">Real-time monitoring</p>
+                                </div>
+                            </div>
+                            <span class="badge-live">
+                                <span class="live-dot"></span>
+                                Live
+                            </span>
+                        </div>
+                        <div class="stats-grid-row">
+                            <div class="stat-box-small">
+                                <div class="stat-number purple" id="wb-active">—</div>
+                                <div class="stat-label-small">Active</div>
+                            </div>
+                            <div class="stat-box-small">
+                                <div class="stat-number green" id="wb-compliant">—</div>
+                                <div class="stat-label-small">Compliant</div>
+                            </div>
+                            <div class="stat-box-small">
+                                <div class="stat-number orange" id="wb-issues">—</div>
+                                <div class="stat-label-small">Issues</div>
+                            </div>
+                            <div class="stat-box-small">
+                                <div class="stat-number red" id="wb-critical">—</div>
+                                <div class="stat-label-small">Critical</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MIDDLE ROW -->
+                <div class="middle-row-grid">
+                    <!-- COMPLIANCE OVERVIEW CHART -->
+                    <div class="content-card compliance-overview-card">
+                        <div class="card-header-simple">
+                            <div class="card-header-left">
+                                <div class="card-icon-wrap-small purple">
+                                    <img src="icons/viewEye_icon.png" alt="Chart">
+                                </div>
+                                <div>
+                                    <h3 class="card-title-medium">Compliance Overview</h3>
+                                    <p class="card-subtitle-small">PPE Sensor Compliance Rate — Last 6 Months</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="chart-wrapper">
+                            <div class="bar-chart vertical-chart">
+                                <!-- Populated dynamically by JS from database -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- HANDWASHING COMPLIANCE DOUGHNUT (IDs unchanged) -->
+                    <div class="content-card handwashing-card">
+                        <div class="card-header-simple">
+                            <div class="card-header-left">
+                                <div class="card-icon-wrap-small blue">
+                                    <img src="icons/water_icon.png" alt="Water">
+                                </div>
+                                <h3 class="card-title-medium">Smart Sink Handwashing Compliance</h3>
+                            </div>
+                        </div>
+                        <div class="doughnut-chart-wrapper">
+                            <div class="doughnut-chart">
+                                <svg class="doughnut-svg" viewBox="0 0 120 120">
+                                    <circle class="doughnut-bg" cx="60" cy="60" r="50"></circle>
+                                    <circle class="doughnut-fill" cx="60" cy="60" r="50"
+                                        stroke="url(#gradient-blue)"
+                                        stroke-dasharray="314"
+                                        stroke-dashoffset="31.4"
+                                        id="washCircle"></circle>
+                                    <defs>
+                                        <linearGradient id="gradient-blue" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" style="stop-color:#93c5fd;stop-opacity:1" />
+                                            <stop offset="100%" style="stop-color:#3b82f6;stop-opacity:1" />
+                                        </linearGradient>
+                                    </defs>
+                                </svg>
+                                <div class="doughnut-center">
+                                    <div class="doughnut-percentage" id="washPercentage">0%</div>
+                                    <div class="doughnut-label">Today</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="doughnut-footer">
+                            <p class="doughnut-subtitle" id="washSubtitle">Loading…</p>
+                            <div class="passed-failed-row">
+                                <div class="pf-item passed">
+                                    <div class="pf-number">—</div>
+                                    <div class="pf-label">Registered</div>
+                                </div>
+                                <div class="pf-item failed">
+                                    <div class="pf-number">—</div>
+                                    <div class="pf-label">Not Registered</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PPE IN STOCK DOUGHNUT (IDs unchanged) -->
+                    <div class="content-card ppe-stock-card">
+                        <div class="card-header-simple">
+                            <div class="card-header-left">
+                                <div class="card-icon-wrap-small orange">
+                                    <img src="icons/ppe_icon.png" alt="PPE">
+                                </div>
+                                <h3 class="card-title-medium">PPE In Stock</h3>
+                            </div>
+                        </div>
+                        <div class="doughnut-chart-wrapper">
+                            <div class="doughnut-chart">
+                                <svg class="doughnut-svg" viewBox="0 0 120 120">
+                                    <circle class="doughnut-bg" cx="60" cy="60" r="50"></circle>
+                                    <circle class="doughnut-fill" cx="60" cy="60" r="50"
+                                        stroke="url(#gradient-orange)"
+                                        stroke-dasharray="314"
+                                        stroke-dashoffset="62.8"
+                                        id="ppeCircle"></circle>
+                                    <defs>
+                                        <linearGradient id="gradient-orange" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" style="stop-color:#fbbf24;stop-opacity:1" />
+                                            <stop offset="100%" style="stop-color:#f59e0b;stop-opacity:1" />
+                                        </linearGradient>
+                                    </defs>
+                                </svg>
+                                <div class="doughnut-center">
+                                    <div class="doughnut-percentage" id="ppePercentage">0%</div>
+                                    <div class="doughnut-label">Available</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="doughnut-footer">
+                            <p class="doughnut-subtitle">PPE items across all zones</p>
+                            <div class="horizontal-bars">
+                                <div class="hbar-item">
+                                    <span class="hbar-label">Food Prep</span>
+                                    <div class="hbar-wrapper">
+                                        <div class="hbar-fill blue" style="width:92%;"></div>
+                                    </div>
+                                    <span class="hbar-value">92%</span>
+                                </div>
+                                <div class="hbar-item">
+                                    <span class="hbar-label">Cooking</span>
+                                    <div class="hbar-wrapper">
+                                        <div class="hbar-fill purple" style="width:88%;"></div>
+                                    </div>
+                                    <span class="hbar-value">88%</span>
+                                </div>
+                                <div class="hbar-item">
+                                    <span class="hbar-label">Dishwashing</span>
+                                    <div class="hbar-wrapper">
+                                        <div class="hbar-fill orange" style="width:76%;"></div>
+                                    </div>
+                                    <span class="hbar-value">76%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BOTTOM ROW -->
+                <div class="bottom-row-grid">
+                    <!-- EMPLOYEE DIRECTORY TABLE -->
+                    <div class="content-card employee-directory-card">
+                        <div class="card-header-simple">
+                            <div class="card-header-left">
+                                <div class="card-icon-wrap-small purple">
+                                    <img src="icons/employee_icon.png" alt="Employee">
+                                </div>
+                                <div>
+                                    <h3 class="card-title-medium">Employee Directory & Status</h3>
+                                </div>
+                            </div>
+                            <span class="employee-count">— employees</span>
+                        </div>
+                        <div class="employee-table">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>NAME</th>
+                                        <th>ZONE</th>
+                                        <th>PPE</th>
+                                        <th>PPE SENSOR</th>
+                                        <th>ACCESS</th>
+                                        <th>SENSOR ID</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Populated by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="right-sidebar-column">
+                        <!-- RECENT VIOLATIONS -->
+                        <div class="content-card violations-card">
+                            <div class="card-header-simple">
+                                <div class="card-header-left">
+                                    <div class="card-icon-wrap-small red">
+                                        <img src="icons/warning2_icon.png" alt="Warning">
+                                    </div>
+                                    <h3 class="card-title-medium">Recent Violations</h3>
+                                </div>
+                                <span class="live-badge-small">
+                                    <span class="live-dot-small"></span>
+                                    LIVE
+                                </span>
+                            </div>
+                            <div class="violations-list">
+                                <!-- Populated by JS -->
+                            </div>
+                        </div>
+
+                        <!-- GENERATE REPORT CARD -->
+                        <div class="content-card generate-reports-card">
+                            <div class="card-header-simple">
+                                <div class="card-header-left">
+                                    <div class="card-icon-wrap-small white">
+                                        <img src="icons/print_icon.png" alt="File">
+                                    </div>
+                                    <div>
+                                        <h3 class="card-title-white">Generate Report</h3>
+                                        <p class="card-subtitle-white">Export for audits &amp; inspections</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div style="margin-top:16px;margin-bottom:12px;">
+                                <button class="report-btn-white full-width" onclick="generateReport()" style="padding:16px;font-size:14px;gap:10px;flex-direction:row;justify-content:center;">
+                                    <img src="icons/report_icon.png" alt="Report" style="width:20px;height:20px;">
+                                    <span>Generate &amp; Download PDF Report</span>
+                                </button>
+                            </div>
+
+                            <div class="report-footer-actions">
+                                <button class="footer-action-btn" onclick="viewAllAlerts()">
+                                    <img src="icons/warning2_icon.png" alt="Alerts">
+                                    <span>Alerts</span>
+                                </button>
+                                <button class="footer-action-btn" onclick="openSystemSettings()">
+                                    <img src="icons/settings_icon.png" alt="Settings">
+                                    <span>Settings</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Modal -->
+    <div class="modal-overlay" id="modalOverlay"></div>
+    <div class="modal" id="customModal">
+        <div class="modal-header">
+            <h2 id="modalTitle">Modal Title</h2>
+            <img src="icons/xBlack_icon.png" alt="Close" class="modal-close" onclick="closeModal()">
+        </div>
+        <div class="modal-body" id="modalContent"></div>
+    </div>
+
+    <!-- jsPDF CDN — required for PDF download -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add New PPE Item - SmartWear</title>
+    <link rel="stylesheet" href="css/ppe_inventory.css">
+</head>
+<body>
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">
+                <div class="sidebar-logo-icon">
+                    <img src="icons/smartWear_logo.png" alt="Logo">
+                </div>
+                <div class="sidebar-logo-text">
+                    <div class="sidebar-title">SMART WEAR</div>
+                    <div class="sidebar-subtitle">Admin Dashboard</div>
+                </div>
+            </div>
+        </div>
+        <div class="sidebar-menu">
+            <a href="#" class="menu-item" data-page="dashboard.html" onclick="navigateTo('dashboard.html'); return false;">
+                <img src="icons/sidebar_dashboard_icon.png" alt="Dashboard" class="menu-item-icon">
+                <span>Dashboard</span>
+            </a>
+            <a href="#" class="menu-item" data-page="employee_management.html" onclick="navigateTo('employee_management.html'); return false;">
+                <img src="icons/sidebar_employee_icon.png" alt="Users" class="menu-item-icon">
+                <span>Crew Directory</span>
+            </a>
+            <a href="#" class="menu-item active" data-page="ppe_management.html" onclick="navigateTo('ppe_management.html'); return false;">
+                <img src="icons/sidebar_ppe_icon.png" alt="PPE" class="menu-item-icon">
+                <span>Kitchen Gear</span>
+            </a>
+            <a href="#" class="menu-item" data-page="detection_monitoring.html" onclick="navigateTo('detection_monitoring.html'); return false;">
+                <img src="icons/sidebar_scanner_icon.png" alt="Detection" class="menu-item-icon">
+                <span>Gear Scanner</span>
+            </a>
+            <a href="#" class="menu-item" data-page="wristbandComplianceTracking.html" onclick="navigateTo('wristbandComplianceTracking.html'); return false;">
+                <img src="icons/washing-hand.png" alt="PPE Sensor" class="menu-item-icon">
+                <span>Handwashing Log</span>
+            </a>
+        </div>
+        
+        <div class="sidebar-footer">
+            <button class="logout-btn" onclick="window.location.href='loginpage.html'">
+                <img src="icons/logout_icon.png" alt="Logout" class="logout-icon">
+                <span>Logout</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ===== MAIN WRAPPER ===== -->
+    <div class="main-wrapper" id="mainWrapper">
+
+        <!-- Page Header Bar -->
+        <div class="page-header-bar">
+            <div class="page-header">
+                <img src="icons/back_icon.png" alt="Back" class="back-btn" onclick="goBack()">
+                <div class="header-content">
+                    <h1 class="page-title">Add New PPE Item</h1>
+                    <p class="page-subtitle">Register new protective equipment to inventory</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== FORM CONTAINER ===== -->
+        <div class="form-container">
+
+            <!-- ===== LEFT COLUMN ===== -->
+            <div>
+
+                <!-- PPE Details -->
+                <div class="form-section">
+                    <h2 class="section-title">PPE Details</h2>
+
+                    <!-- PPE Type Cards -->
+                    <div class="form-group">
+                        <label class="form-label">PPE Type <span class="required">*</span></label>
+                        <select class="form-select-hidden" id="ppeType">
+                            <option value="Face Mask">Face Mask</option>
+                            <option value="Hairnet">Hairnet</option>
+                            <option value="Gloves">Gloves</option>
+                            <option value="Apron">Apron</option>
+                        </select>
+                        <div class="icon-options" id="ppeTypeCards">
+                            <div class="icon-option selected" data-type="Face Mask" onclick="selectPPE('Face Mask')">
+                                <img src="icons/mask_icon.png" alt="Face Mask">
+                                <span>Face Mask</span>
+                                <div class="check-badge">✓</div>
+                            </div>
+                            <div class="icon-option" data-type="Hairnet" onclick="selectPPE('Hairnet')">
+                                <img src="icons/hairnet_icon.png" alt="Hairnet">
+                                <span>Hairnet</span>
+                                <div class="check-badge">✓</div>
+                            </div>
+                            <div class="icon-option" data-type="Gloves" onclick="selectPPE('Gloves')">
+                                <img src="icons/gloves_icon.png" alt="Gloves">
+                                <span>Gloves</span>
+                                <div class="check-badge">✓</div>
+                            </div>
+                            <div class="icon-option" data-type="Apron" onclick="selectPPE('Apron')">
+                                <img src="icons/apron_icon.png" alt="Apron">
+                                <span>Apron</span>
+                                <div class="check-badge">✓</div>
+                            </div>
+                        </div>
+                        <div class="selected-ppe-display" id="selectedPPEDisplay">
+                            <span class="selected-dot"></span>
+                            <span id="selectedPPEText">Face Mask selected</span>
+                        </div>
+                    </div>
+
+                    <!-- Quantity Stepper -->
+                    <div class="form-group">
+                        <label class="form-label">Quantity <span class="required">*</span></label>
+                        <div class="qty-control">
+                            <button type="button" class="qty-btn" onclick="changeQty(-1)">−</button>
+                            <input type="number" class="form-input qty-input" id="quantity" value="1" min="1" oninput="validateQty()">
+                            <button type="button" class="qty-btn" onclick="changeQty(1)">+</button>
+                        </div>
+                    </div>
+
+                    <!-- RFID Tag -->
+                    <div class="form-group">
+                        <label class="form-label">RFID / NFC Tag ID <span class="required">*</span></label>
+                        <div class="input-with-button">
+                            <input type="text" class="form-input" id="rfidTag" placeholder="e.g. TAG-00421-A" readonly>
+                            <button class="scan-btn" id="scanBtn" onclick="scanTag()">
+                                <img src="icons/rfid_icon.png" alt="Scan" class="scan-icon">
+                                Scan Tag
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Tag Status -->
+                    <div class="form-group">
+                        <label class="form-label">Tag Status</label>
+                        <div class="tag-status-group">
+                            <label class="tag-status-pill" id="pill-not-scanned">
+                                <input type="radio" name="tag-scan" id="not-scanned" checked onchange="updateTagUI()">
+                                <span class="pill-inner">
+                                    <span class="pill-dot"></span>
+                                    Not Scanned
+                                </span>
+                            </label>
+                            <label class="tag-status-pill" id="pill-tag-detected">
+                                <input type="radio" name="tag-scan" id="tag-detected" onchange="updateTagUI()">
+                                <span class="pill-inner">
+                                    <span class="pill-dot"></span>
+                                    Tag Detected
+                                </span>
+                            </label>
+                        </div>
+                        <div class="status-indicator" id="tagStatus" style="display:none;">
+                            <span class="status-icon status-detected"></span>
+                            <span>Tag Detected ✓</span>
+                            <span class="tag-unassigned-badge">Unassigned</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Assignment Details -->
+                <div class="form-section">
+                    <h2 class="section-title">Assignment Details</h2>
+                    <div class="form-group">
+                        <label class="form-label">Work Station Assignment <span class="required">*</span></label>
+                        <div class="station-grid" id="stationGrid">
+
+                            <label class="station-card" data-color="grill" id="card-grill">
+                                <input type="radio" name="station" id="grill" value="Grill Operators" checked>
+                                <img src="icons/grill_icon.png" alt="Grill" class="station-icon-img">
+                                <div class="station-name">Grill Operators</div>
+                                <div class="station-check">✓</div>
+                            </label>
+
+                            <label class="station-card" data-color="foodprep" id="card-food-prep">
+                                <input type="radio" name="station" id="food-prep" value="Food Prep Line">
+                                <img src="icons/forkSpoon_icon.png" alt="Food Prep" class="station-icon-img">
+                                <div class="station-name">Food Prep Line</div>
+                                <div class="station-check">✓</div>
+                            </label>
+
+                            <label class="station-card" data-color="cold" id="card-cold">
+                                <input type="radio" name="station" id="cold" value="Cold Storage">
+                                <img src="icons/cold_icon.png" alt="Cold Storage" class="station-icon-img">
+                                <div class="station-name">Cold Storage</div>
+                                <div class="station-check">✓</div>
+                            </label>
+
+                            <label class="station-card" data-color="general" id="card-general">
+                                <input type="radio" name="station" id="general" value="General Kitchen">
+                                <img src="icons/pot_icon.png" alt="General Kitchen" class="station-icon-img">
+                                <div class="station-name">General Kitchen</div>
+                                <div class="station-check">✓</div>
+                            </label>
+
+                        </div>
+                        <div class="selected-station-display" id="selectedStationDisplay">
+                            <span class="station-dot" id="stationDot"></span>
+                            <span id="selectedStationText">Grill Operators selected</span>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons inside card -->
+                    <div class="action-buttons">
+                        <button class="btn btn-primary" onclick="savePPE()">
+                            <img src="icons/check_icon.png" alt="Save">
+                            Save PPE Item
+                        </button>
+                        <button class="btn btn-secondary" onclick="saveAndAddAnother()">
+                            <img src="icons/addEmployee_icon.png" alt="Add">
+                            Save &amp; Add Another
+                        </button>
+                        <button class="btn btn-cancel" onclick="cancelForm()">
+                            <img src="icons/x_icon.png" alt="Cancel">
+                            Cancel
+                        </button>
+                    </div>
+                </div>
+
+            </div><!-- end left column -->
+
+            <!-- ===== RIGHT COLUMN ===== -->
+            <div>
+
+                <!-- Schedule & Tracking -->
+                <div class="form-section">
+                    <h2 class="section-title">Schedule &amp; Tracking</h2>
+
+                    <div class="form-group">
+                        <label class="form-label">Distribution Date <span class="required">*</span></label>
+                        <input type="date" class="form-input" id="distributionDate" onchange="onDistributionDateChange()">
+                        <div class="helper-text">Date when PPE will be distributed to staff.</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Expected Return Date</label>
+                        <input type="date" class="form-input" id="returnDate" onchange="validateReturnDate()">
+                        <div class="helper-text" id="returnDateHelper">Optional — for reusable PPE items.</div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="replacement-schedule" onchange="toggleReplacementDate()">
+                            <label for="replacement-schedule">Set Replacement Schedule</label>
+                        </div>
+                        <div class="recommendation-box">
+                            <img src="icons/warning_icon.png" alt="Warning">
+                            <span>Recommended: Replace every <strong style="margin:0 3px;">30 days</strong> from distribution</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group" id="replacementDateGroup" style="display:none;">
+                        <label class="form-label">Next Replacement Date</label>
+                        <input type="date" class="form-input" id="replacementDate" readonly>
+                        <div class="helper-text">Auto-calculated: 30 days from distribution</div>
+                    </div>
+                </div>
+
+                <!-- Notes / Remarks -->
+                <div class="form-section">
+                    <h2 class="section-title">Notes / Remarks</h2>
+                    <div class="form-group">
+                        <label class="form-label">Additional Information</label>
+                        <textarea class="form-input" id="notes"
+                            placeholder="e.g., Size L gloves for grill station, latex-free required for food prep line..."
+                            maxlength="300" oninput="updateCharCount()"></textarea>
+                        <div class="char-count" id="charCount">0 / 300 characters</div>
+                    </div>
+                </div>
+
+                <!-- Current Inventory Status -->
+                <div class="info-card">
+                    <div class="info-card-header">
+                        <img src="icons/information_icon.png" alt="Info" class="info-card-icon">
+                        <h3 class="info-card-title">Current Inventory Status</h3>
+                    </div>
+                    <div class="info-stats-grid">
+                        <div class="info-stat-item">
+                            <div class="info-stat-value">247</div>
+                            <div class="info-stat-label">Total PPE Items</div>
+                        </div>
+                        <div class="info-stat-item">
+                            <div class="info-stat-value">189</div>
+                            <div class="info-stat-label">Currently Assigned</div>
+                        </div>
+                        <div class="info-stat-item">
+                            <div class="info-stat-value">58</div>
+                            <div class="info-stat-label">Available</div>
+                        </div>
+                        <div class="info-stat-item">
+                            <div class="info-stat-value">12</div>
+                            <div class="info-stat-label">Need Replacement</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div><!-- end right column -->
+
+        </div><!-- end form-container -->
+
+
+    </div><!-- end main-wrapper -->
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <script src="js/ppe_inventory.js"></script>
+</body>
+</html>

@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Management - SmartWear</title>
+    <link rel="stylesheet" href="css/employee_management.css">
+</head>
+<body>
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">
+                <div class="sidebar-logo-icon">
+                    <img src="icons/smartWear_logo.png" alt="Logo">
+                </div>
+                <div class="sidebar-logo-text">
+                    <div class="sidebar-title">SMART WEAR</div>
+                    <div class="sidebar-subtitle">Admin Dashboard</div>
+                </div>
+            </div>
+        </div>
+        <div class="sidebar-menu">
+            <a href="#" class="menu-item" data-page="dashboard.html" onclick="navigateTo('dashboard.html'); return false;">
+                <img src="icons/sidebar_dashboard_icon.png" alt="Dashboard" class="menu-item-icon">
+                <span>Dashboard</span>
+            </a>
+            <a href="#" class="menu-item active" data-page="employee_management.html" onclick="navigateTo('employee_management.html'); return false;">
+                <img src="icons/sidebar_employee_icon.png" alt="Users" class="menu-item-icon">
+                <span>Crew Directory</span>
+            </a>
+            <a href="#" class="menu-item" data-page="ppe_management.html" onclick="navigateTo('ppe_management.html'); return false;">
+                <img src="icons/sidebar_ppe_icon.png" alt="PPE" class="menu-item-icon">
+                <span>Kitchen Gear</span>
+            </a>
+            <a href="#" class="menu-item" data-page="detection_monitoring.html" onclick="navigateTo('detection_monitoring.html'); return false;">
+                <img src="icons/sidebar_scanner_icon.png" alt="Detection" class="menu-item-icon">
+                <span>Gear Scanner</span>
+            </a>
+            <a href="#" class="menu-item" data-page="wristbandComplianceTracking.html" onclick="navigateTo('wristbandComplianceTracking.html'); return false;">
+                <img src="icons/washing-hand.png" alt="PPE Sensor" class="menu-item-icon">
+                <span>Handwashing Log</span>
+            </a>
+        </div>
+        <div class="sidebar-footer">
+            <button class="logout-btn" onclick="window.location.href='loginpage.html'">
+                <img src="icons/logout_icon.png" alt="Logout" class="logout-icon">
+                <span>Logout</span>
+            </button>
+        </div>
+    </div>
+
+    <div class="main-wrapper" id="mainWrapper">
+
+        <!-- Header -->
+        <header class="page-header">
+            <div class="header-left">
+                <button class="back-btn" onclick="navigateTo('dashboard.html')">
+                    <img src="icons/back_icon.png" alt="Back">
+                </button>
+                <div class="header-title-group">
+                    <h1 class="page-title">Employee Management</h1>
+                    <p class="page-breadcrumb">Dashboard › Crew Directory</p>
+                </div>
+            </div>
+        </header>
+
+        <div class="page-body">
+
+            <!-- Controls -->
+            <div class="controls-card">
+                <div class="controls-top">
+                    <div class="search-wrapper">
+                        <img src="icons/search_icon.png" class="search-icon-img" alt="Search">
+                        <input type="text" id="searchInput" class="search-box" placeholder="Search by name, ID, role or zone...">
+                    </div>
+                    <div class="filter-group">
+    <select id="onlineFilter" class="filter-select">
+        <option value="">All Status</option>
+        <option value="Online">🟢 Online</option>
+        <option value="Offline">⚫ Offline</option>
+    </select>
+    <select id="roleFilter" class="filter-select">
+        <option value="">All Roles</option>
+        <option>Kitchen Staff</option>
+        <option>Supervisor</option>
+        <option>Manager</option>
+    </select>
+    <select id="statusFilter" class="filter-select">
+        <option value="">All Status</option>
+        <option>Active</option>
+        <option>Inactive</option>
+    </select>
+    <select id="zoneFilter" class="filter-select">
+        <option value="">All Zones</option>
+        <option>Zone A</option>
+        <option>Zone B</option>
+        <option>Zone C</option>
+    </select>
+</div>
+                <div class="controls-bottom">
+                    <div class="stats-wrapper">
+                        <div class="stat-pill">
+                            <span class="stat-dot dot-green"></span>
+                            Total: <strong>120</strong>
+                        </div>
+                        <div class="stat-pill">
+                            <span class="stat-dot dot-blue"></span>
+                            Active Today: <strong>98</strong>
+                        </div>
+                        <div class="stat-pill warn-pill">
+                            <span class="stat-dot dot-yellow"></span>
+                            Unregistered PPE Sensors: <strong>12</strong>
+                        </div>
+                    </div>
+                    <button class="add-employee-btn" onclick="navigateTo('bind_employee_wristband.html')">
+                        <img src="icons/addEmployee_icon.png" alt="Add">
+                        Add New Employee
+                    </button>
+                </div>
+            </div>
+
+            <!-- Table -->
+            <div class="table-card">
+                <div class="table-card-header">
+                    <h2 class="table-card-title">Employee Directory</h2>
+                    <span class="table-count">4 employees</span>
+                </div>
+                <div class="table-scroll">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Employee</th>
+                                <th>Role</th>
+                                <th>Zone</th>
+                                <th>Contact</th>
+                                <th>PPE Sensor</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div class="emp-cell">
+                                        <div class="emp-avatar av-indigo">JS</div>
+                                        <div class="emp-meta">
+                                            <div class="emp-name">John Smith</div>
+                                            <div class="emp-id">EMP001</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td><span class="role-tag">Kitchen Staff</span></td>
+                                <td><span class="zone-tag zone-a">Zone A</span></td>
+                                <td class="contact-cell">john.smith@email.com</td>
+                                <td><span class="wb-tag wb-bound">SNR1001</span></td>
+                                <td><span class="status-badge status-bound">Registered</span></td>
+                                <td>
+                                    <div class="action-group">
+                                        <button class="pill-btn view-pill" onclick="window.location.href='employee_profile.html'">View</button>
+                                        <button class="pill-btn edit-pill" onclick="openEditModal(this)">Edit</button>
+                                        <button class="pill-btn bind-pill" onclick="openBindModal(this)">Register</button>
+                                        <button class="pill-btn delete-pill" onclick="openDeleteModal(this)">Delete</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="emp-cell">
+                                        <div class="emp-avatar av-pink">SJ</div>
+                                        <div class="emp-meta">
+                                            <div class="emp-name">Sarah Johnson</div>
+                                            <div class="emp-id">EMP002</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td><span class="role-tag role-sup">Supervisor</span></td>
+                                <td><span class="zone-tag zone-b">Zone B</span></td>
+                                <td class="contact-cell">sarah.j@email.com</td>
+                                <td><span class="wb-tag wb-none">—</span></td>
+                                <td><span class="status-badge status-notbound">Not Registered</span></td>
+                                <td>
+                                    <div class="action-group">
+                                        <button class="pill-btn view-pill" onclick="window.location.href='employee_profile.html'">View</button>
+                                        <button class="pill-btn edit-pill" onclick="openEditModal(this)">Edit</button>
+                                        <button class="pill-btn bind-pill" onclick="openBindModal(this)">Register</button>
+                                        <button class="pill-btn delete-pill" onclick="openDeleteModal(this)">Delete</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="emp-cell">
+                                        <div class="emp-avatar av-teal">MS</div>
+                                        <div class="emp-meta">
+                                            <div class="emp-name">Merra Smith</div>
+                                            <div class="emp-id">EMP003</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td><span class="role-tag role-sup">Supervisor</span></td>
+                                <td><span class="zone-tag zone-b">Zone B</span></td>
+                                <td class="contact-cell">merra.s@email.com</td>
+                                <td><span class="wb-tag wb-none">—</span></td>
+                                <td><span class="status-badge status-inactive">Inactive</span></td>
+                                <td>
+                                    <div class="action-group">
+                                        <button class="pill-btn view-pill" onclick="window.location.href='employee_profile.html'">View</button>
+                                        <button class="pill-btn edit-pill" onclick="openEditModal(this)">Edit</button>
+                                        <button class="pill-btn bind-pill" onclick="openBindModal(this)">Register</button>
+                                        <button class="pill-btn delete-pill" onclick="openDeleteModal(this)">Delete</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="emp-cell">
+                                        <div class="emp-avatar av-orange">JD</div>
+                                        <div class="emp-meta">
+                                            <div class="emp-name">John Doe</div>
+                                            <div class="emp-id">EMP004</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td><span class="role-tag role-sup">Supervisor</span></td>
+                                <td><span class="zone-tag zone-c">Zone C</span></td>
+                                <td class="contact-cell">john.doe@email.com</td>
+                                <td><span class="wb-tag wb-none">—</span></td>
+                                <td><span class="status-badge status-notbound">Not Registered</span></td>
+                                <td>
+                                    <div class="action-group">
+                                        <button class="pill-btn view-pill" onclick="window.location.href='employee_profile.html'">View</button>
+                                        <button class="pill-btn edit-pill" onclick="openEditModal(this)">Edit</button>
+                                        <button class="pill-btn bind-pill" onclick="openBindModal(this)">Register</button>
+                                        <button class="pill-btn delete-pill" onclick="openDeleteModal(this)">Delete</button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Pagination -->
+                <div class="table-footer">
+                    <span class="pagination-info">Showing 1–4 of 120</span>
+                    <div class="pagination-btns">
+                        <button class="page-btn">‹</button>
+                        <button class="page-btn active">1</button>
+                        <button class="page-btn">2</button>
+                        <button class="page-btn">3</button>
+                        <button class="page-btn">›</button>
+                    </div>
+                </div>
+            </div>
+
+        </div><!-- end page-body -->
+    </div><!-- end main-wrapper -->
+
+    <!-- Global Modal -->
+    <div class="modal-overlay" id="globalModal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <div class="modal-header-left">
+                    <img id="modalHeaderIcon" src="" class="modal-header-icon">
+                    <h3 id="modalTitle"></h3>
+                </div>
+                <button class="modal-close" onclick="closeModal()">
+                    <img src="icons/xBlack_icon.png">
+                </button>
+            </div>
+            <div class="modal-body" id="modalBody"></div>
+            <div class="modal-footer" id="modalFooter"></div>
+        </div>
+    </div>
+
+    <script src="js/employee_management.js"></script>
+</body>
+</html>

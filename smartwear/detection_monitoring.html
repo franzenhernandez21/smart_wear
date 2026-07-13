@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entrance Detection Monitoring - SmartWear</title>
+    <link rel="stylesheet" href="css/detection_monitoring.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+</head>
+<body>
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">
+                <div class="sidebar-logo-icon">
+                    <img src="icons/smartWear_logo.png" alt="Logo">
+                </div>
+                <div class="sidebar-logo-text">
+                    <div class="sidebar-title">SMART WEAR</div>
+                    <div class="sidebar-subtitle">Admin Dashboard</div>
+                </div>
+            </div>
+        </div>
+        <div class="sidebar-menu">
+            <a href="#" class="menu-item" data-page="dashboard.html" onclick="navigateTo('dashboard.html'); return false;">
+                <img src="icons/sidebar_dashboard_icon.png" alt="Dashboard" class="menu-item-icon">
+                <span>Dashboard</span>
+            </a>
+            <a href="#" class="menu-item" data-page="employee_management.html" onclick="navigateTo('employee_management.html'); return false;">
+                <img src="icons/sidebar_employee_icon.png" alt="Users" class="menu-item-icon">
+                <span>Crew Directory</span>
+            </a>
+            <a href="#" class="menu-item" data-page="ppe_management.html" onclick="navigateTo('ppe_management.html'); return false;">
+                <img src="icons/sidebar_ppe_icon.png" alt="PPE" class="menu-item-icon">
+                <span>Kitchen Gear</span>
+            </a>
+            <a href="#" class="menu-item active" data-page="detection_monitoring.html" onclick="navigateTo('detection_monitoring.html'); return false;">
+                <img src="icons/sidebar_scanner_icon.png" alt="Detection" class="menu-item-icon">
+                <span>Gear Scanner</span>
+            </a>
+            <a href="#" class="menu-item" data-page="wristbandComplianceTracking.html" onclick="navigateTo('wristbandComplianceTracking.html'); return false;">
+                <img src="icons/washing-hand.png" alt="PPE Sensor" class="menu-item-icon">
+                <span>Handwashing Log</span>
+            </a>
+        </div>
+        <div class="sidebar-footer">
+            <button class="logout-btn" onclick="window.location.href='loginpage.html'">
+                <img src="icons/logout_icon.png" alt="Logout" class="logout-icon">
+                <span>Logout</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-wrapper" id="mainWrapper">
+
+        <div class="page-header-bar">
+            <div class="page-header">
+                <img src="icons/back_icon.png" alt="Back" class="back-btn" onclick="navigateTo('dashboard.html')">
+                <div class="header-content">
+                    <h1 class="page-title">Entrance Detection Monitoring</h1>
+                    <p class="page-subtitle">Real-time PPE compliance scanning and monitoring</p>
+                </div>
+            </div>
+            <button class="val-rpt-btn" onclick="generateValidationReport()">
+                <img src="icons/warning2_icon.png" alt="">
+                Validation Report
+            </button>
+        </div>
+
+        <div class="main-content">
+            <div class="scanner-panel">
+                <div class="section-header">
+                    <div class="section-icon section-icon-blue">
+                        <img src="icons/scanner2_icon.png" alt="Scanner">
+                    </div>
+                    <h2 class="section-title">Scanner Status Panel</h2>
+                </div>
+                <div class="scanner-grid">
+
+                    <!-- SCAN-01: Main Entrance — has real data, links to this page -->
+                    <div class="scanner-card scanner-online scanner-clickable" onclick="navigateTo('detection_monitoring.html')">
+                        <div class="scanner-card-inner">
+                            <div class="scanner-header">
+                                <span class="status-dot status-online"></span>
+                                <span class="scanner-name">SCAN-01</span>
+                                <span class="scanner-active-badge">Active</span>
+                            </div>
+                            <div class="scanner-info">
+                                <img src="icons/location_icon.png" alt="Location" class="info-icon">
+                                <span>Location: Main Kitchen Entrance</span>
+                            </div>
+                            <div class="scanner-info">
+                                <img src="icons/scan_icon.png" alt="Scans" class="info-icon">
+                                <span>Today's Scans: 87</span>
+                            </div>
+                            <div class="scanner-goto">
+                                <span>View Logs</span>
+                                <span class="scanner-goto-arrow">→</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SCAN-02: Raw Food Prep — no data yet, links to its own page -->
+                    <div class="scanner-card scanner-online scanner-clickable scanner-no-data" onclick="navigateTo('scanner_02.html')">
+                        <div class="scanner-card-inner">
+                            <div class="scanner-header">
+                                <span class="status-dot status-online"></span>
+                                <span class="scanner-name">SCAN-02</span>
+                            </div>
+                            <div class="scanner-info">
+                                <img src="icons/location_icon.png" alt="Location" class="info-icon">
+                                <span>Location: Raw Food Prep</span>
+                            </div>
+                            <div class="scanner-info">
+                                <img src="icons/timeGlass_icon.png" alt="Time" class="info-icon">
+                                <span>Last scan: 12 minutes ago</span>
+                            </div>
+                            <div class="scanner-goto">
+                                <span>View Logs</span>
+                                <span class="scanner-goto-arrow">→</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SCAN-03: Dishwashing — offline, links to its own page -->
+                    <div class="scanner-card scanner-offline scanner-clickable scanner-no-data" onclick="navigateTo('scanner_03.html')">
+                        <div class="scanner-card-inner">
+                            <div class="scanner-header">
+                                <span class="status-dot status-offline"></span>
+                                <span class="scanner-name">SCAN-03</span>
+                                <span class="offline-badge">Offline</span>
+                            </div>
+                            <div class="scanner-info">
+                                <img src="icons/location_icon.png" alt="Location" class="info-icon">
+                                <span>Location: Dishwashing Station</span>
+                            </div>
+                            <div class="scanner-info">
+                                <img src="icons/warning2_icon.png" alt="Alert" class="info-icon">
+                                <span>Connection lost 2 hours ago</span>
+                            </div>
+                            <div class="scanner-goto">
+                                <span>View Logs</span>
+                                <span class="scanner-goto-arrow">→</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="content-grid">
+                <div class="entry-logs">
+                    <div class="logs-header">
+                        <div class="logs-title-section">
+                            <img src="icons/timeCheck_icon.png" alt="Time" class="title-icon">
+                            <div>
+                                <h3 class="logs-title">Real-Time Entry Logs</h3>
+                                <p class="logs-subtitle">Live monitoring of all entry attempts</p>
+                            </div>
+                        </div>
+                        <span class="entry-percentage">Updated: Just now</span>
+                    </div>
+
+                    <div class="table-scroll">
+                        <table class="logs-table">
+                            <colgroup>
+                                <col style="width: 90px;">   <!-- Time -->
+                                <col style="width: 190px;">  <!-- Employee -->
+                                <col style="width: 150px;">  <!-- Zone -->
+                                <col style="width: 110px;">  <!-- PPE Status -->
+                                <col style="width: 120px;">  <!-- Entry Status -->
+                                <col style="width: 110px;">  <!-- Actions -->
+                            </colgroup>
+                            <thead>
+                                <tr>
+                                    <th>Time</th>
+                                    <th>Employee</th>
+                                    <th>Zone</th>
+                                    <th>PPE Status</th>
+                                    <th>Entry Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Rows injected by detection_monitoring.js -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="new-entries-note">
+                        <img src="icons/warning_icon.png" alt="Alert" class="note-icon">
+                        New entries appear here automatically
+                    </div>
+                </div>
+
+                <div class="live-feed">
+                    <div class="feed-header">
+                        <div class="feed-icon">
+                            <img src="icons/live_icon.png" alt="Live">
+                        </div>
+                        <h3 class="feed-title">Live Feed Panel</h3>
+                    </div>
+                    <div class="feed-items">
+                        <!-- Feed items injected by JS -->
+                    </div>
+                    <a href="#" class="view-all-link">
+                        View All Activity History
+                        <img src="icons/viewEye_icon.png" alt="Arrow">
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Entry Details Modal -->
+    <div class="modal-overlay" id="entryModal">
+        <div class="modal-container">
+            <div class="modal-header">
+                <div class="modal-header-content">
+                    <div class="modal-icon modal-icon-blue">
+                        <img src="icons/scan_icon.png" alt="Entry">
+                    </div>
+                    <div>
+                        <h2 class="modal-title">Entry Details</h2>
+                        <p class="modal-subtitle">Complete scan information</p>
+                    </div>
+                </div>
+                <button class="modal-close" onclick="closeEntryModal()">
+                    <img src="icons/xBlack_icon.png" alt="Close">
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-section">
+                    <div class="section-header-modal">
+                        <div class="section-icon-modal section-icon-purple">
+                            <img src="icons/information_icon.png" alt="Employee">
+                        </div>
+                        <h3 class="section-title-modal">Employee Information</h3>
+                    </div>
+                    <div class="info-grid-modal">
+                        <div class="info-item-modal">
+                            <span class="info-label-modal">Employee Name</span>
+                            <span class="info-value-modal" id="modalEmployeeName">-</span>
+                        </div>
+                        <div class="info-item-modal">
+                            <span class="info-label-modal">Employee ID</span>
+                            <span class="info-value-modal" id="modalEmployeeId">-</span>
+                        </div>
+                        <div class="info-item-modal">
+                            <span class="info-label-modal">Role</span>
+                            <span class="info-value-modal" id="modalEmployeeRole">-</span>
+                        </div>
+                        <div class="info-item-modal">
+                            <span class="info-label-modal">RFID Card ID</span>
+                            <span class="info-value-modal" id="modalWristbandId">-</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-section">
+                    <div class="section-header-modal">
+                        <div class="section-icon-modal section-icon-blue">
+                            <img src="icons/information_icon.png" alt="Time">
+                        </div>
+                        <h3 class="section-title-modal">Entry Details</h3>
+                    </div>
+                    <div class="info-grid-modal">
+                        <div class="info-item-modal">
+                            <span class="info-label-modal">Entry Time</span>
+                            <span class="info-value-modal" id="modalEntryTime">-</span>
+                        </div>
+                        <div class="info-item-modal">
+                            <span class="info-label-modal">Entry Zone</span>
+                            <span class="info-value-modal" id="modalEntryZone">-</span>
+                        </div>
+                        <div class="info-item-modal">
+                            <span class="info-label-modal">Scanner ID</span>
+                            <span class="info-value-modal" id="modalScannerId">SCAN-01</span>
+                        </div>
+                        <div class="info-item-modal">
+                            <span class="info-label-modal">Entry Status</span>
+                            <span class="info-value-modal" id="modalEntryStatus">-</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-section">
+                    <div class="section-header-modal">
+                        <div class="section-icon-modal section-icon-green">
+                            <img src="icons/check_icon.png" alt="PPE">
+                        </div>
+                        <h3 class="section-title-modal">PPE Compliance Status</h3>
+                    </div>
+                    <div class="ppe-items-grid">
+                        <div class="ppe-check-item" id="ppeHairnet">
+                            <img src="icons/check_icon.png" alt="Check" class="ppe-check-icon">
+                            <span>Hairnet</span>
+                        </div>
+                        <div class="ppe-check-item" id="ppeMask">
+                            <img src="icons/check_icon.png" alt="Check" class="ppe-check-icon">
+                            <span>Face Mask</span>
+                        </div>
+                        <div class="ppe-check-item" id="ppeGloves">
+                            <img src="icons/check_icon.png" alt="Check" class="ppe-check-icon">
+                            <span>Gloves</span>
+                        </div>
+                        <div class="ppe-check-item" id="ppeApron">
+                            <img src="icons/check_icon.png" alt="Check" class="ppe-check-icon">
+                            <span>Apron</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-section">
+                    <div class="section-header-modal">
+                        <div class="section-icon-modal section-icon-gray">
+                            <img src="icons/information_icon.png" alt="Notes">
+                        </div>
+                        <h3 class="section-title-modal">Additional Notes</h3>
+                    </div>
+                    <div class="notes-container">
+                        <p class="notes-text" id="modalNotes">No additional notes or violations recorded for this entry.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn modal-btn-secondary" onclick="closeEntryModal()">Close</button>
+                <button class="modal-btn modal-btn-primary" onclick="printEntryDetails()">
+                    <img src="icons/print_icon.png" alt="Print">
+                    Print Details
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/detection_monitoring.js"></script>
+</body>
+</html>

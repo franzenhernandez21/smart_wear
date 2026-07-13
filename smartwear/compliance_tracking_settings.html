@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compliance Tracking Settings - SmartWear</title>
+    <link rel="stylesheet" href="css/compliance_tracking_settings.css">
+</head>
+<body>
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">
+                <div class="sidebar-logo-icon">
+                    <img src="icons/smartWear_logo.png" alt="Logo">
+                </div>
+                <div class="sidebar-logo-text">
+                    <div class="sidebar-title">SMART WEAR</div>
+                    <div class="sidebar-subtitle">Admin Dashboard</div>
+                </div>
+            </div>
+        </div>
+        <div class="sidebar-menu">
+            <a href="#" class="menu-item" data-page="dashboard.html" onclick="navigateTo('dashboard.html'); return false;">
+                <img src="icons/sidebar_dashboard_icon.png" alt="Dashboard" class="menu-item-icon">
+                <span>Dashboard</span>
+            </a>
+            <a href="#" class="menu-item" data-page="employee_management.html" onclick="navigateTo('employee_management.html'); return false;">
+                <img src="icons/sidebar_employee_icon.png" alt="Users" class="menu-item-icon">
+                <span>Crew Directory</span>
+            </a>
+            <a href="#" class="menu-item" data-page="ppe_management.html" onclick="navigateTo('ppe_management.html'); return false;">
+                <img src="icons/sidebar_ppe_icon.png" alt="PPE" class="menu-item-icon">
+                <span>Kitchen Gear</span>
+            </a>
+            <a href="#" class="menu-item" data-page="detection_monitoring.html" onclick="navigateTo('detection_monitoring.html'); return false;">
+                <img src="icons/sidebar_scanner_icon.png" alt="Detection" class="menu-item-icon">
+                <span>Gear Scanner</span>
+            </a>
+            <a href="#" class="menu-item active" data-page="wristbandComplianceTracking.html" onclick="navigateTo('wristbandComplianceTracking.html'); return false;">
+                <img src="icons/sidebar_watch_icon.png" alt="PPE Sensor" class="menu-item-icon">
+                <span>PPE Sensor Log</span>
+            </a>
+        </div>
+        
+        <div class="sidebar-footer">
+            <button class="logout-btn" onclick="window.location.href='loginpage.html'">
+                <img src="icons/logout_icon.png" alt="Logout" class="logout-icon">
+                <span>Logout</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <div class="main-wrapper" id="mainWrapper">
+
+        <!-- Page Header -->
+        <div class="page-header-bar">
+            <div class="page-header">
+                <img src="icons/back_icon.png" alt="Back" class="back-btn" onclick="navigateTo('wristbandComplianceTracking.html')">
+                <h1 class="page-title">Compliance Tracking Settings</h1>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <!-- ===== TOP GRID ===== -->
+            <div class="top-grid">
+
+                <!-- Handwashing Reminder Settings -->
+                <div class="settings-card">
+                    <div class="card-header">
+                        <div class="card-header-icon card-icon-purple">
+                            <img src="icons/water_icon.png" alt="">
+                        </div>
+                        <h2 class="card-title">Handwashing Reminder Settings</h2>
+                    </div>
+
+                    <div class="reminder-interval">
+                        <span class="interval-label">Reminder Interval</span>
+                        <span class="interval-value" id="intervalDisplay">30 minutes</span>
+                    </div>
+
+                    <div class="slider-container">
+                        <input type="range" class="range-slider" id="reminderSlider" min="5" max="60" value="30">
+                        <div class="slider-labels">
+                            <span>5 min</span>
+                            <span>15</span>
+                            <span>30</span>
+                            <span>45</span>
+                            <span>60 min</span>
+                        </div>
+                    </div>
+
+                    <div class="alert-options">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="led-alert">
+                            <label for="led-alert">LED Light Alert</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="vibration-alert">
+                            <label for="vibration-alert">Vibration Alert</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="audio-alert">
+                            <label for="audio-alert">Audio Alert (optional)</label>
+                        </div>
+                    </div>
+
+                    <input type="text" class="text-alert-note" placeholder="Enter custom alert message..." value="Text Alert on empires">
+                </div>
+
+                <!-- Task-Based Triggers -->
+                <div class="settings-card">
+                    <div class="card-header">
+                        <div class="card-header-icon card-icon-light-purple">
+                            <img src="icons/handle_icon.png" alt="">
+                        </div>
+                        <h2 class="card-title">Task-Based Triggers</h2>
+                    </div>
+
+                    <div class="triggers-list">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="trigger1">
+                            <label for="trigger1">After handling raw food</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="trigger2">
+                            <label for="trigger2">Before ready-to-eat food preparation</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="trigger3">
+                            <label for="trigger3">After touching face/hair</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="trigger4">
+                            <label for="trigger4">Every 30 minutes while working</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="trigger5">
+                            <label for="trigger5">After handling cash/waste</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== ZONE SPECIFIC RULES ===== -->
+            <div class="zone-section">
+                <div class="zone-section-header">
+                    <div class="card-header-icon card-icon-green">
+                        <img src="icons/location_icon.png" alt="">
+                    </div>
+                    <h2 class="zone-title">Zone Specific Rules</h2>
+                </div>
+
+                <table class="zone-table">
+                    <thead>
+                        <tr>
+                            <th>Zone ID</th>
+                            <th>Zone Name</th>
+                            <th>Handwash Interval</th>
+                            <th>PPE Required</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>
+                                Raw Food Prep
+                                <small>Food Preparation Area</small>
+                            </td>
+                            <td>20 min</td>
+                            <td>Hairnet, Gloves, Apron</td>
+                            <td>
+                                <div class="table-actions">
+                                    <button class="edit-btn" title="Edit">
+                                        <img src="icons/pencil2_icon.png" alt="Edit">
+                                    </button>
+                                    <button class="remove-btn" title="Remove">
+                                        <img src="icons/x_icon.png" alt="Remove">
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>
+                                Cooking Area
+                                <small>Hot Food Station</small>
+                            </td>
+                            <td>25 min</td>
+                            <td>Hairnet, Mask, Apron</td>
+                            <td>
+                                <div class="table-actions">
+                                    <button class="edit-btn" title="Edit">
+                                        <img src="icons/pencil2_icon.png" alt="Edit">
+                                    </button>
+                                    <button class="remove-btn" title="Remove">
+                                        <img src="icons/x_icon.png" alt="Remove">
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>
+                                Dishwashing
+                                <small>Cleaning Station</small>
+                            </td>
+                            <td>35 min</td>
+                            <td>Gloves, Apron</td>
+                            <td>
+                                <div class="table-actions">
+                                    <button class="edit-btn" title="Edit">
+                                        <img src="icons/pencil2_icon.png" alt="Edit">
+                                    </button>
+                                    <button class="remove-btn" title="Remove">
+                                        <img src="icons/x_icon.png" alt="Remove">
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <button class="add-custom-btn">
+                    <img src="icons/add_icon.png" alt="Add">
+                    <span>Add Custom Zone Rule</span>
+                </button>
+            </div>
+
+            <!-- ===== BOTTOM GRID ===== -->
+            <div class="bottom-grid">
+
+                <!-- Violation Thresholds (inputs) -->
+                <div class="settings-card">
+                    <div class="card-header">
+                        <div class="card-header-icon card-icon-yellow">
+                            <img src="icons/warning2_icon.png" alt="">
+                        </div>
+                        <h2 class="card-title">Violation Thresholds</h2>
+                    </div>
+
+                    <div class="input-group">
+                        <label class="input-label">Maximum time without PPE</label>
+                        <div class="input-row">
+                            <input type="text" class="input-field" placeholder="Enter minutes" value="30">
+                            <span class="input-suffix">minutes</span>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label class="input-label">Maximum time without handwashing</label>
+                        <div class="input-row">
+                            <input type="text" class="input-field" value="45">
+                            <span class="input-suffix">minutes</span>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label class="input-label">Critical violations before escalation</label>
+                        <input type="text" class="input-field" value="3">
+                    </div>
+
+                    <div class="percentage-display">
+                        Compliance Rate Target: 90%<br>
+                        Current: 10/30 violations this month (66.7%)
+                    </div>
+                </div>
+
+                <!-- Violation Thresholds (checkboxes) -->
+                <div class="settings-card">
+                    <div class="card-header">
+                        <div class="card-header-icon card-icon-red">
+                            <img src="icons/warning2_icon.png" alt="">
+                        </div>
+                        <h2 class="card-title">Violation Alerts</h2>
+                    </div>
+
+                    <div class="triggers-list">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="threshold1">
+                            <label for="threshold1">Send SMS to manager after 3 violations in one shift</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="threshold2">
+                            <label for="threshold2">Send email alert after 5 violations in one shift</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="threshold3">
+                            <label for="threshold3">Require supervisor check-in after 5 violations (20%)</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== ACTION BUTTONS ===== -->
+            <div class="action-buttons">
+                <button class="btn btn-save">
+                    <img src="icons/save2_icon.png" alt="">
+                    <span>Save All Settings</span>
+                </button>
+                <button class="btn btn-reset">
+                    <img src="icons/reset_icon.png" alt="">
+                    <span>Reset to Defaults</span>
+                </button>
+                <button class="btn btn-cancel">
+                    <img src="icons/cancelCircle_icon.png" alt="">
+                    <span>Cancel Changes</span>
+                </button>
+            </div>
+        </div>
+
+    </div><!-- end .main-wrapper -->
+
+
+
+        <!-- Edit Zone Modal -->
+        <div class="modal-overlay" id="editZoneModal">
+            <div class="modal-container">
+                <div class="modal-header modal-header-green">
+                    <div class="modal-header-content">
+                        <div class="modal-icon">
+                            <img src="icons/pencil2_icon.png" alt="Edit">
+                        </div>
+                        <h2 class="modal-title">Edit Zone Rule</h2>
+                    </div>
+                    <button class="modal-close" onclick="closeEditZoneModal()">
+                        <img src="icons/xBlack_icon.png" alt="Close">
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="modal-form-group">
+                        <label class="modal-label">Zone ID</label>
+                        <input type="text" class="modal-input" id="editZoneId" readonly>
+                    </div>
+
+                    <div class="modal-form-group">
+                        <label class="modal-label">Zone Name</label>
+                        <input type="text" class="modal-input" id="editZoneName" placeholder="Enter zone name">
+                    </div>
+
+                    <div class="modal-form-group">
+                        <label class="modal-label">Zone Description</label>
+                        <input type="text" class="modal-input" id="editZoneDescription" placeholder="Enter description">
+                    </div>
+
+                    <div class="modal-form-row">
+                        <div class="modal-form-group">
+                            <label class="modal-label">Handwash Interval</label>
+                            <div class="input-with-suffix">
+                                <input type="number" class="modal-input" id="editHandwashInterval" placeholder="20">
+                                <span class="input-suffix">minutes</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="modal-form-group">
+                        <label class="modal-label">Required PPE</label>
+                        <div class="ppe-checkbox-grid">
+                            <label class="checkbox-label">
+                                <input type="checkbox" class="modal-checkbox" id="editPpeHairnet">
+                                <span>Hairnet</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" class="modal-checkbox" id="editPpeMask">
+                                <span>Face Mask</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" class="modal-checkbox" id="editPpeGloves">
+                                <span>Gloves</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" class="modal-checkbox" id="editPpeApron">
+                                <span>Apron</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="modal-btn modal-btn-cancel" onclick="closeEditZoneModal()">Cancel</button>
+                    <button class="modal-btn modal-btn-primary" onclick="saveZoneChanges()">Save Changes</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add Zone Modal -->
+        <div class="modal-overlay" id="addZoneModal">
+            <div class="modal-container">
+                <div class="modal-header modal-header-blue">
+                    <div class="modal-header-content">
+                        <div class="modal-icon">
+                            <img src="icons/add_icon.png" alt="Add">
+                        </div>
+                        <h2 class="modal-title">Add Custom Zone Rule</h2>
+                    </div>
+                    <button class="modal-close" onclick="closeAddZoneModal()">
+                        <img src="icons/xBlack_icon.png" alt="Close">
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="modal-info-box">
+                        <img src="icons/information_icon.png" alt="Info" class="info-icon">
+                        <p>Create a custom zone rule with specific handwashing intervals and PPE requirements.</p>
+                    </div>
+
+                    <div class="modal-form-group">
+                        <label class="modal-label">Zone Name <span class="required">*</span></label>
+                        <input type="text" class="modal-input" id="addZoneName" placeholder="e.g., Cold Storage Area">
+                    </div>
+
+                    <div class="modal-form-group">
+                        <label class="modal-label">Zone Description</label>
+                        <input type="text" class="modal-input" id="addZoneDescription" placeholder="Brief description of the zone">
+                    </div>
+
+                    <div class="modal-form-row">
+                        <div class="modal-form-group">
+                            <label class="modal-label">Handwash Interval <span class="required">*</span></label>
+                            <div class="input-with-suffix">
+                                <input type="number" class="modal-input" id="addHandwashInterval" placeholder="30" min="5" max="120">
+                                <span class="input-suffix">minutes</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="modal-form-group">
+                        <label class="modal-label">Required PPE <span class="required">*</span></label>
+                        <div class="ppe-checkbox-grid">
+                            <label class="checkbox-label">
+                                <input type="checkbox" class="modal-checkbox" id="addPpeHairnet">
+                                <span>Hairnet</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" class="modal-checkbox" id="addPpeMask">
+                                <span>Face Mask</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" class="modal-checkbox" id="addPpeGloves">
+                                <span>Gloves</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" class="modal-checkbox" id="addPpeApron">
+                                <span>Apron</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" class="modal-checkbox" id="addPpeBoots">
+                                <span>Safety Boots</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" class="modal-checkbox" id="addPpeCoat">
+                                <span>Lab Coat</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="modal-warning-box">
+                        <img src="icons/warning_icon.png" alt="Warning" class="warning-icon">
+                        <p>All fields marked with <span class="required">*</span> are required. At least one PPE item must be selected.</p>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="modal-btn modal-btn-cancel" onclick="closeAddZoneModal()">Cancel</button>
+                    <button class="modal-btn modal-btn-primary" onclick="addNewZone()">Add Zone Rule</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Delete Confirmation Modal -->
+        <div class="modal-overlay" id="deleteZoneModal">
+            <div class="modal-container modal-container-small">
+                <div class="modal-header modal-header-red">
+                    <div class="modal-header-content">
+                        <div class="modal-icon">
+                            <img src="icons/trashBlack_icon.png" alt="Delete">
+                        </div>
+                        <h2 class="modal-title">Delete Zone Rule</h2>
+                    </div>
+                    <button class="modal-close" onclick="closeDeleteZoneModal()">
+                        <img src="icons/xBlack_icon.png" alt="Close">
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <p class="modal-text">Are you sure you want to delete this zone rule?</p>
+                    
+                    <div class="delete-zone-info">
+                        <div class="delete-zone-name" id="deleteZoneName">Zone Name</div>
+                        <div class="delete-zone-details" id="deleteZoneDetails">Zone Details</div>
+                    </div>
+
+                    <div class="modal-warning-box">
+                        <img src="icons/warning_icon.png" alt="Warning" class="warning-icon">
+                        <p><strong>Warning:</strong> This action cannot be undone. All settings for this zone will be permanently removed.</p>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="modal-btn modal-btn-cancel" onclick="closeDeleteZoneModal()">Cancel</button>
+                    <button class="modal-btn modal-btn-danger" onclick="confirmDeleteZone()">Delete Zone</button>
+                </div>
+            </div>
+        </div>
+
+
+
+    <script src="js/compliance_tracking_settings.js"></script>
+</body>
+</html>

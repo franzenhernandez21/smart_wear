@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Sink Compliance Tracking - SmartWear</title>
+    <link rel="stylesheet" href="css/wristbandComplianceTracking.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+</head>
+<body>
+
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">
+                <div class="sidebar-logo-icon">
+                    <img src="icons/smartWear_logo.png" alt="Logo">
+                </div>
+                <div class="sidebar-logo-text">
+                    <div class="sidebar-title">SMART WEAR</div>
+                    <div class="sidebar-subtitle">Admin Dashboard</div>
+                </div>
+            </div>
+        </div>
+        <div class="sidebar-menu">
+            <a href="#" class="menu-item" data-page="dashboard.html" onclick="navigateTo('dashboard.html'); return false;">
+                <img src="icons/sidebar_dashboard_icon.png" alt="Dashboard" class="menu-item-icon">
+                <span>Dashboard</span>
+            </a>
+            <a href="#" class="menu-item" data-page="employee_management.html" onclick="navigateTo('employee_management.html'); return false;">
+                <img src="icons/sidebar_employee_icon.png" alt="Users" class="menu-item-icon">
+                <span>Crew Directory</span>                 
+            </a>
+            <a href="#" class="menu-item" data-page="ppe_management.html" onclick="navigateTo('ppe_management.html'); return false;">
+                <img src="icons/sidebar_ppe_icon.png" alt="PPE" class="menu-item-icon">
+                <span>Kitchen Gear</span>
+            </a>        
+            <a href="#" class="menu-item" data-page="detection_monitoring.html" onclick="navigateTo('detection_monitoring.html'); return false;">
+                <img src="icons/sidebar_scanner_icon.png" alt="Detection" class="menu-item-icon">
+                <span>Gear Scanner</span          >
+            </a>
+            <a href="#" class="menu-item" data-page="wristbandComplianceTracking.html" onclick="navigateTo('wristbandComplianceTracking.html'); return false;">
+                <img src="icons/washing-hand.png" alt="PPE Sensor" class="menu-item-icon">
+                <span>Handwashing Log</span>
+            </a>
+        </div>
+        <div class="sidebar-footer">
+            <button class="logout-btn" onclick="window.location.href='loginpage.html'">
+                <img src="icons/logout_icon.png" alt="Logout" class="logout-icon">
+                <span>Logout</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-wrapper" id="mainWrapper">
+
+        <!-- Header -->
+        <header class="page-header">
+            <div class="header-left">
+                <button class="back-btn" onclick="navigateTo('dashboard.html')">
+                    <img src="icons/back_icon.png" alt="Back">
+                </button>
+                <div class="header-title-group">
+                    <h1 class="page-title">Smart Sink Compliance Tracking</h1>
+                    <p class="page-breadcrumb">Dashboard › Smart Sink Compliance Tracking</p>
+                </div>
+            </div>
+            <div class="header-right">
+                <div id="reportButtonsWrap" style="display:flex;gap:10px;align-items:center;">
+                    <button class="rpt-gen-btn btn-hw" onclick="generateHandwashReport()">
+                        <img src="icons/water_icon.png" alt="">
+                        Handwash Report
+                    </button>
+                </div>
+                <div class="live-badge">
+                    <span class="live-dot"></span>
+                    Real-time updates
+                </div>
+            </div>
+        </header>
+
+        <div class="main-content">
+
+            <div class="action-tabs">
+                <button class="tab-btn active" data-view="monitoring" onclick="switchView('monitoring')">
+                    <img src="icons/activeEmployee_icon.png" alt="Monitor">
+                    Active Monitoring
+                </button>
+                <button class="tab-btn" data-view="overdue" onclick="switchView('overdue')">
+                    <img src="icons/warning2_icon.png" alt="Overdue">
+                    Overdue
+                    <span class="tab-overdue-badge" id="tabOverdueBadge">0</span>
+                </button>
+            </div>
+
+            <div class="view-container">
+
+                <div class="view-panel active" id="monitoringView">
+                    <div class="content-grid">
+
+                        <div class="content-card">
+                            <div class="card-header">
+                                <div class="card-icon-wrap">
+                                    <img src="icons/activeEmployee_icon.png" alt="Employees">
+                                </div>
+                                <h2 class="card-title">Currently Active Employees</h2>
+                                <span class="card-count" id="allEmpCount">0 employees</span>
+                            </div>
+                            <div class="employee-list" id="employeeList"></div>
+                            <button class="view-all-btn" onclick="openViewAllModal()">View All</button>
+                        </div>
+
+                        <div class="right-column">
+
+                            <div class="content-card">
+                                <div class="card-header">
+                                    <div class="card-icon-wrap">
+                                        <img src="icons/water_icon.png" alt="Activity">
+                                    </div>
+                                    <h2 class="card-title">Recent Handwashing</h2>
+                                    <span class="card-count">Today</span>
+                                </div>
+                                <div class="activity-list compact" id="activityList"></div>
+                            </div>
+
+                            <div class="content-card">
+                                <div class="card-header">
+                                    <div class="card-icon-wrap">
+                                        <img src="icons/activeEmployee_icon.png" alt="Ranking">
+                                    </div>
+                                    <h2 class="card-title">Top 5 Compliant</h2>
+                                </div>
+                                <div class="rank-list" id="topRankingList"></div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="content-card compliance-log-card">
+                        <div class="card-header">
+                            <div class="card-icon-wrap">
+                                <img src="icons/water_icon.png" alt="Log">
+                            </div>
+                            <h2 class="card-title">Handwash Compliance Log</h2>
+                            <span class="card-count" id="logCount">0 records</span>
+                            <div class="log-filter-wrap">
+                                <select class="log-filter-select" id="logFilterStatus" onchange="renderComplianceLog()">
+                                    <option value="all">All Status</option>
+                                    <option value="compliant">Compliant</option>
+                                    <option value="not_compliant">Not Compliant</option>
+                                </select>
+                                <select class="log-filter-select" id="logFilterDept" onchange="renderComplianceLog()">
+                                    <option value="all">All Zones</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="compliance-table-wrap">
+                            <table class="compliance-table">
+                                <thead>
+                                    <tr>
+                                        <th>Date/Time</th>
+                                        <th>Employee</th>
+                                        <th>Zone</th>
+                                        <th>Duration</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="complianceLogBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="view-panel" id="overdueView">
+
+                    <div class="overdue-header-card">
+                        <div class="overdue-header-left">
+                            <div class="overdue-header-icon">
+                                <img src="icons/warning2_icon.png" alt="Overdue">
+                            </div>
+                            <div>
+                                <h2 class="overdue-header-title">Not Compliant</h2>
+                                <p class="overdue-header-sub">Employees currently not meeting the 20s handwash requirement</p>
+                            </div>
+                        </div>
+                        <div class="overdue-header-right">
+                            <div class="overdue-count-pill" id="overdueCountPill">0 Not Compliant</div>
+                        </div>
+                    </div>
+
+                    <div class="overdue-grid" id="overdueGrid"></div>
+
+                    <div class="overdue-empty" id="overdueEmpty" style="display: none;">
+                        <div class="overdue-empty-icon">
+                            <img src="icons/check_icon.png" alt="All Good">
+                        </div>
+                        <h3 class="overdue-empty-title">All Caught Up!</h3>
+                        <p class="overdue-empty-sub">No employees are currently overdue for handwashing.</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="js/wristbandComplianceTracking.js"></script>
+</body>
+</html>

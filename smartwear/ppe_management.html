@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PPE Management - SmartWear</title>
+    <link rel="stylesheet" href="css/ppe_management.css">
+</head>
+<body>
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">
+                <div class="sidebar-logo-icon">
+                    <img src="icons/smartWear_logo.png" alt="Logo">
+                </div>
+                <div class="sidebar-logo-text">
+                    <div class="sidebar-title">SMART WEAR</div>
+                    <div class="sidebar-subtitle">Admin Dashboard</div>
+                </div>
+            </div>
+        </div>
+        <div class="sidebar-menu">
+            <a href="#" class="menu-item" data-page="dashboard.html" onclick="navigateTo('dashboard.html'); return false;">
+                <img src="icons/sidebar_dashboard_icon.png" alt="Dashboard" class="menu-item-icon">
+                <span>Dashboard</span>
+            </a>
+            <a href="#" class="menu-item" data-page="employee_management.html" onclick="navigateTo('employee_management.html'); return false;">
+                <img src="icons/sidebar_employee_icon.png" alt="Users" class="menu-item-icon">
+                <span>Crew Directory</span>
+            </a>
+            <a href="#" class="menu-item active" data-page="ppe_management.html" onclick="navigateTo('ppe_management.html'); return false;">
+                <img src="icons/sidebar_ppe_icon.png" alt="PPE" class="menu-item-icon">
+                <span>Kitchen Gear</span>
+            </a>
+            <a href="#" class="menu-item" data-page="detection_monitoring.html" onclick="navigateTo('detection_monitoring.html'); return false;">
+                <img src="icons/sidebar_scanner_icon.png" alt="Detection" class="menu-item-icon">
+                <span>Gear Scanner</span>
+            </a>
+            <a href="#" class="menu-item" data-page="wristbandComplianceTracking.html" onclick="navigateTo('wristbandComplianceTracking.html'); return false;">
+                <img src="icons/washing-hand.png" alt="PPE Sensor" class="menu-item-icon">
+                <span>Handwashing Log</span>
+            </a>
+        </div>
+
+        <div class="sidebar-footer">
+            <button class="logout-btn" onclick="window.location.href='loginpage.html'">
+                <img src="icons/logout_icon.png" alt="Logout" class="logout-icon">
+                <span>Logout</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content Wrapper -->
+    <div class="main-wrapper" id="mainWrapper">
+        <!-- Page Header Bar -->
+        <div class="page-header-bar">
+            <div class="page-header">
+                <img src="icons/back_icon.png" alt="Back" class="back-btn" onclick="goBack()">
+                <div class="header-content">
+                    <h1 class="page-title">PPE Management</h1>
+                    <p class="page-subtitle">Kitchen Gear Inventory & Tracking</p>
+                </div>
+                <!-- Add New PPE Button moved here -->
+                <button class="add-new-btn" onclick="addNewPPE()">
+                    <img src="icons/addEmployee_icon.png" alt="Add" class="add-new-icon">
+                    <span class="add-new-label">
+                        <span class="add-new-plus">+ Add New</span>
+                        <span class="add-new-sub">PPE Item</span>
+                    </span>
+                    <img src="icons/back_icon.png" alt="Arrow" class="add-new-arrow">
+                </button>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Search and Filter Bar -->
+            <div class="search-filter-bar">
+                <div class="search-box">
+                    <img src="icons/search_icon.png" alt="Search" class="search-icon">
+                    <input type="text" placeholder="Search by RFID Tag, Employee, or Zone..." id="searchInput">
+                </div>
+                <div class="filters-group">
+                    <select class="filter-dropdown" id="statusFilter">
+                        <option value="">All Status</option>
+                        <option value="active">Active</option>
+                        <option value="inactive">Inactive</option>
+                        <option value="needs-replacement">Needs Replacement</option>
+                        <option value="overdue">Overdue</option>
+                    </select>
+                    <select class="filter-dropdown" id="typeFilter">
+                        <option value="">All Types</option>
+                        <option value="hairnet">Hairnet</option>
+                        <option value="gloves">Gloves</option>
+                        <option value="mask">Mask</option>
+                        <option value="apron">Apron</option>
+                    </select>
+                    <select class="filter-dropdown" id="zoneFilter">
+                        <option value="">All Zones</option>
+                        <option value="kitchen">Kitchen Prep</option>
+                        <option value="packaging">Packaging</option>
+                        <option value="storage">Storage</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Table Section -->
+            <div class="table-section">
+                <div class="table-header">
+                    <h2 class="table-title">PPE Inventory Table</h2>
+                    <div class="table-meta">6 items shown</div>
+                </div>
+
+                <div class="table-scroll">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>PPE Type</th>
+                                <th>RFID Tag ID</th>
+                                <th>Assigned To</th>
+                                <th>Work Station</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ppeTableBody">
+                            <tr>
+                                <td>
+                                    <div class="ppe-type-cell">
+                                        <div class="ppe-icon ppe-hairnet">
+                                            <img src="icons/hairnet_icon.png" alt="Hairnet">
+                                        </div>
+                                        <span>Hairnet</span>
+                                    </div>
+                                </td>
+                                <td><span class="rfid-badge"><span class="rfid-dot"></span>RFID-001</span></td>
+                                <td>
+                                    <div class="employee-cell">
+                                        <div class="avatar av-blue">JS</div>
+                                        John Smith
+                                    </div>
+                                </td>
+                                <td><span class="zone-tag zone-kitchen">Kitchen Prep</span></td>
+                                <td><span class="status-badge active"><span class="status-dot"></span>Active</span></td>
+                                <td>
+                                    <button class="action-btn view" onclick="viewPPE('RFID-001')">View</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="ppe-type-cell">
+                                        <div class="ppe-icon ppe-gloves">
+                                            <img src="icons/gloves_icon.png" alt="Gloves">
+                                        </div>
+                                        <span>Gloves</span>
+                                    </div>
+                                </td>
+                                <td><span class="rfid-badge"><span class="rfid-dot"></span>RFID-002</span></td>
+                                <td>
+                                    <div class="employee-cell">
+                                        <div class="avatar av-pink">SJ</div>
+                                        Sarah Johnson
+                                    </div>
+                                </td>
+                                <td><span class="zone-tag zone-packaging">Packaging</span></td>
+                                <td><span class="status-badge active"><span class="status-dot"></span>Active</span></td>
+                                <td>
+                                    <button class="action-btn view" onclick="viewPPE('RFID-002')">View</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="ppe-type-cell">
+                                        <div class="ppe-icon ppe-gloves">
+                                            <img src="icons/gloves_icon.png" alt="Gloves">
+                                        </div>
+                                        <span>Gloves</span>
+                                    </div>
+                                </td>
+                                <td><span class="rfid-badge"><span class="rfid-dot"></span>RFID-003</span></td>
+                                <td>
+                                    <div class="employee-cell unassigned">— Unassigned</div>
+                                </td>
+                                <td><span class="zone-tag zone-storage">Storage</span></td>
+                                <td><span class="status-badge inactive"><span class="status-dot"></span>Inactive</span></td>
+                                <td>
+                                    <button class="action-btn view" onclick="viewPPE('RFID-003')">View</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="ppe-type-cell">
+                                        <div class="ppe-icon ppe-mask">
+                                            <img src="icons/mask_icon.png" alt="Mask">
+                                        </div>
+                                        <span>Mask</span>
+                                    </div>
+                                </td>
+                                <td><span class="rfid-badge"><span class="rfid-dot"></span>RFID-004</span></td>
+                                <td>
+                                    <div class="employee-cell">
+                                        <div class="avatar av-teal">MC</div>
+                                        Mike Chen
+                                    </div>
+                                </td>
+                                <td><span class="zone-tag zone-kitchen">Kitchen Prep</span></td>
+                                <td><span class="status-badge needs-replacement"><span class="status-dot"></span>Needs Replacement</span></td>
+                                <td>
+                                    <button class="action-btn view" onclick="viewPPE('RFID-004')">View</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="ppe-type-cell">
+                                        <div class="ppe-icon ppe-apron">
+                                            <img src="icons/apron_icon.png" alt="Apron">
+                                        </div>
+                                        <span>Apron</span>
+                                    </div>
+                                </td>
+                                <td><span class="rfid-badge"><span class="rfid-dot"></span>RFID-005</span></td>
+                                <td>
+                                    <div class="employee-cell unassigned">— Unassigned</div>
+                                </td>
+                                <td><span class="zone-tag zone-available">Available</span></td>
+                                <td><span class="status-badge inactive"><span class="status-dot"></span>Inactive</span></td>
+                                <td>
+                                    <button class="action-btn view" onclick="viewPPE('RFID-005')">View</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="ppe-type-cell">
+                                        <div class="ppe-icon ppe-hairnet">
+                                            <img src="icons/hairnet_icon.png" alt="Hairnet">
+                                        </div>
+                                        <span>Hairnet</span>
+                                    </div>
+                                </td>
+                                <td><span class="rfid-badge"><span class="rfid-dot"></span>RFID-006</span></td>
+                                <td>
+                                    <div class="employee-cell">
+                                        <div class="avatar av-orange">EW</div>
+                                        Emma Wilson
+                                    </div>
+                                </td>
+                                <td><span class="zone-tag zone-packaging">Packaging</span></td>
+                                <td><span class="status-badge overdue"><span class="status-dot"></span>Overdue</span></td>
+                                <td>
+                                    <button class="action-btn view" onclick="viewPPE('RFID-006')">View</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Pagination -->
+                <div class="pagination-section">
+                    <span class="pagination-info">Showing 1–6 of 142</span>
+                    <div class="pagination-btns">
+                        <button class="page-btn" onclick="previousPage()">‹</button>
+                        <button class="page-btn active">1</button>
+                        <button class="page-btn" onclick="goToPage(2)">2</button>
+                        <button class="page-btn" onclick="goToPage(3)">3</button>
+                        <button class="page-btn" onclick="nextPage()">›</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/ppe_management.js"></script>
+</body>
+</html>

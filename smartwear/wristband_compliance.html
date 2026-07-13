@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PPE & Handwash Compliance Tracking - SmartWear</title>
+    <link rel="stylesheet" href="css/wristband_compliance.css">
+</head>
+<body>
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">
+                <div class="sidebar-logo-icon">
+                    <img src="icons/smartWear_logo.png" alt="Logo">
+                </div>
+                <div class="sidebar-logo-text">
+                    <div class="sidebar-title">SMART WEAR</div>
+                    <div class="sidebar-subtitle">Admin Dashboard</div>
+                </div>
+            </div>
+        </div>
+        <div class="sidebar-menu">
+            <a href="#" class="menu-item" data-page="dashboard.html" onclick="navigateTo('dashboard.html'); return false;">
+                <img src="icons/sidebar_dashboard_icon.png" alt="Dashboard" class="menu-item-icon">
+                <span>Dashboard</span>
+            </a>
+            <a href="#" class="menu-item" data-page="employee_management.html" onclick="navigateTo('employee_management.html'); return false;">
+                <img src="icons/sidebar_employee_icon.png" alt="Users" class="menu-item-icon">
+                <span>Crew Directory</span> 
+            </a>
+            <a href="#" class="menu-item" data-page="ppe_management.html" onclick="navigateTo('ppe_management.html'); return false;">
+                <img src="icons/sidebar_ppe_icon.png" alt="PPE" class="menu-item-icon">
+                <span>Kitchen Gear</span>
+            </a>
+            <a href="#" class="menu-item" data-page="detection_monitoring.html" onclick="navigateTo('detection_monitoring.html'); return false;">
+                <img src="icons/sidebar_scanner_icon.png" alt="Detection" class="menu-item-icon">
+                <span>Gear Scanner</span>
+            </a>
+            <a href="#" class="menu-item active" data-page="wristbandComplianceTracking.html" onclick="navigateTo('wristbandComplianceTracking.html'); return false;">
+                <img src="icons/washing-hand.png" alt="PPE Sensor" class="menu-item-icon">
+                <span>Handwashing Log</span>
+            </a>
+        </div>
+        
+        <div class="sidebar-footer">
+            <button class="logout-btn" onclick="window.location.href='loginpage.html'">
+                <img src="icons/logout_icon.png" alt="Logout" class="logout-icon">
+                <span>Logout</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content Wrapper -->
+    <div class="main-wrapper" id="mainWrapper">
+        <!-- Page Header Bar -->
+        <div class="page-header-bar">
+            <div class="page-header">
+                <img src="icons/back_icon.png" alt="Back" class="back-btn" onclick="goBack()">
+                <div class="header-content">
+                    <h1 class="page-title">PPE & Handwash Compliance Tracking</h1>
+                    <p class="page-subtitle">Dashboard › PPE Sensor Log</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <div class="live-indicator">
+                    <span class="live-dot"></span>
+                    Live Monitoring
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon-wrap stat-icon-green">
+                        <img src="icons/employee_icon.png" alt="Active">
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-value">24</div>
+                        <div class="stat-label">Active Employees</div>
+                    </div>
+                    <div class="stat-trend up">Live</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon-wrap stat-icon-blue">
+                        <img src="icons/check_icon.png" alt="Compliant">
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-value">18</div>
+                        <div class="stat-label">Fully Compliant</div>
+                    </div>
+                    <div class="stat-trend up">75%</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon-wrap stat-icon-yellow">
+                        <img src="icons/warning2_icon.png" alt="Issues">
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-value">4</div>
+                        <div class="stat-label">Compliance Issues</div>
+                    </div>
+                    <div class="stat-trend warn">17%</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon-wrap stat-icon-red">
+                        <img src="icons/information_icon.png" alt="Critical">
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-value">2</div>
+                        <div class="stat-label">Critical Violations</div>
+                    </div>
+                    <div class="stat-trend down">8%</div>
+                </div>
+            </div>
+
+            <!-- Search & Action Buttons -->
+            <div class="filters-row">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Search employees by name or ID...">
+                </div>
+                <div class="action-buttons">
+                    <button class="action-btn btn-active" id="activeMonitorBtn" data-view="active">
+                        <img src="icons/activeEmployee_icon.png" alt="Monitor">
+                        Active Monitoring
+                    </button>
+                    <button class="action-btn" id="washLogBtn" data-view="washlog">
+                        <img src="icons/water_icon.png" alt="Wash">
+                        Smart Sink Logs
+                    </button>
+                    <button class="action-btn" id="settingsBtn" data-view="settings">
+                        <img src="icons/settings_icon.png" alt="Settings">
+                        Settings
+                    </button>
+                </div>
+            </div>
+
+            <!-- View Container -->
+            <div class="view-container" id="viewContainer">
+                
+                <!-- Active Monitoring View -->
+                <div class="view-panel active" id="activeMonitorView">
+                    <div class="content-grid">
+                        <!-- Left: Currently Active Employees -->
+                        <div class="panel">
+                            <div class="panel-header">
+                                <div class="panel-icon-wrap">
+                                    <img src="icons/activeEmployee_icon.png" alt="Employees" class="panel-icon">
+                                </div>
+                                <h2 class="panel-title">Currently Active Employees</h2>
+                                <span class="panel-count">4 shown</span>
+                            </div>
+
+                            <div class="employee-list" id="employeeList">
+                                <!-- Employee cards will be generated by JavaScript -->
+                            </div>
+                        </div>
+
+                        <!-- Right: Activity & Alerts -->
+                        <div class="right-col">
+                            <!-- Recent Handwashing Activity -->
+                            <div class="panel">
+                                <div class="panel-header">
+                                    <div class="panel-icon-wrap">
+                                        <img src="icons/water_icon.png" alt="Wash" class="panel-icon">
+                                    </div>
+                                    <h2 class="panel-title">Recent Smart Sink Activity</h2>
+                                    <span class="panel-count">Today</span>
+                                </div>
+
+                                <div class="table-scroll">
+                                    <table class="activity-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Time</th>
+                                                <th>Employee</th>
+                                                <th>Duration</th>
+                                                <th>Required</th>
+                                                <th>Location</th>
+                                                <th>Status</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="activityTableBody">
+                                            <!-- Activity rows will be generated by JavaScript -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <!-- PPE Removal Alerts -->
+                            <div class="panel">
+                                <div class="panel-header">
+                                    <div class="panel-icon-wrap urgent-icon-wrap">
+                                        <img src="icons/warning2_icon.png" alt="Alerts" class="panel-icon">
+                                    </div>
+                                    <h2 class="panel-title">PPE Removal Alerts</h2>
+                                    <span class="alert-count-badge">2 urgent</span>
+                                </div>
+
+                                <div id="alertsContainer">
+                                    <!-- Alert cards will be generated by JavaScript -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Smart Sink Logs View -->
+                <div class="view-panel" id="washLogView">
+                    <div class="panel large-panel">
+                        <div class="panel-header">
+                            <div class="panel-icon-wrap">
+                                <img src="icons/water_icon.png" alt="Wash" class="panel-icon">
+                            </div>
+                            <h2 class="panel-title">Smart Sink Handwashing Logs</h2>
+                            <span class="panel-count">All sessions today</span>
+                        </div>
+
+                        <!-- Log Controls -->
+                        <div class="log-controls">
+                            <div class="log-form">
+                                <div class="form-group">
+                                    <label class="form-label">Employee</label>
+                                    <select id="logEmpSelect" class="form-select">
+                                        <!-- Options will be populated by JS -->
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Duration (s)</label>
+                                    <input type="number" id="logDuration" class="form-input" min="1" max="120" value="20">
+                                </div>
+                                <button id="addLogBtn" class="add-log-btn">
+                                    <img src="icons/add_icon.png" alt="Add">
+                                    Log Wash Event
+                                </button>
+                            </div>
+                            <button id="exportLogBtn" class="export-btn">
+                                <img src="icons/download_icon.png" alt="Export">
+                                Export CSV
+                            </button>
+                        </div>
+
+                        <!-- Log Table -->
+                        <div class="table-scroll">
+                            <table class="wash-log-table">
+                                <thead>
+                                    <tr>
+                                        <th>Time</th>
+                                        <th>Employee</th>
+                                        <th>Duration</th>
+                                        <th>Required</th>
+                                        <th>Zone</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="washLogTableBody">
+                                    <!-- Log rows will be generated by JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Settings View -->
+                <div class="view-panel" id="settingsView">
+                    <div class="panel large-panel">
+                        <div class="panel-header">
+                            <div class="panel-icon-wrap">
+                                <img src="icons/settings_icon.png" alt="Settings" class="panel-icon">
+                            </div>
+                            <h2 class="panel-title">PPE Sensor & Smart Sink Settings</h2>
+                            <span class="panel-count">Configure compliance thresholds</span>
+                        </div>
+
+                        <div class="settings-grid">
+                            <div class="settings-section">
+                                <h3 class="section-title">Handwashing Configuration</h3>
+                                <div class="setting-item">
+                                    <label class="setting-label">Reminder Interval (minutes)</label>
+                                    <input type="number" id="setInterval" class="setting-input" min="5" max="120" value="30">
+                                </div>
+                                <div class="setting-item">
+                                    <label class="setting-label">Minimum Wash Duration (seconds)</label>
+                                    <input type="number" id="setDuration" class="setting-input" min="5" max="60" value="20">
+                                </div>
+                            </div>
+
+                            <div class="settings-section">
+                                <h3 class="section-title">PPE Alert Configuration</h3>
+                                <div class="setting-item">
+                                    <label class="setting-label">PPE Removal Alert Delay (minutes)</label>
+                                    <input type="number" id="setDelay" class="setting-input" min="1" max="30" value="3">
+                                </div>
+                                <div class="setting-item">
+                                    <label class="setting-label">Auto-Notify Manager After (minutes)</label>
+                                    <input type="number" id="setMgrDelay" class="setting-input" min="1" max="60" value="10">
+                                </div>
+                            </div>
+
+                            <div class="settings-section">
+                                <h3 class="section-title">Device Configuration</h3>
+                                <div class="setting-item">
+                                    <label class="setting-label">PPE Sensor Buzz Alert</label>
+                                    <select id="setBuzz" class="setting-input">
+                                        <option value="on">Enabled</option>
+                                        <option value="off">Disabled</option>
+                                    </select>
+                                </div>
+                                <div class="setting-item">
+                                    <label class="setting-label">Critical Violation Threshold (%)</label>
+                                    <input type="number" id="setThreshold" class="setting-input" min="50" max="100" value="70">
+                                </div>
+                            </div>
+
+                            <div class="settings-section full-width">
+                                <div class="settings-info">
+                                    <img src="icons/information_icon.png" alt="Info">
+                                    Settings will apply to all connected PPE sensors and the Smart Sink module on next sync.
+                                </div>
+                                <button id="saveSettingsBtn" class="save-settings-btn">
+                                    <img src="icons/check_icon.png" alt="Save">
+                                    Save Settings
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="js/wristband_compliance.js"></script>
+</body>
+</html>

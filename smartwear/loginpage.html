@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - SmartWear</title>
+    <link rel="stylesheet" href="css/loginpage.css">
+</head>
+<body>
+
+<div class="login-wrapper">
+
+    <!-- LEFT PANEL — bg image inline + teal overlay + wave -->
+    <div class="left-panel" style="background-image: url('image/bg1.png');">
+        <div class="overlay"></div>
+        <div class="wave"></div>
+    </div>
+
+    <!-- RIGHT PANEL — form -->
+    <div class="right-panel">
+        <div class="form-container">
+
+            <h1 class="welcome-title">Safety is a<br>Secret Ingredient</h1>
+            <p class="welcome-sub">Log in to your account to continue</p>
+
+            <!-- Email -->
+            <div class="input-group">
+                <input type="email" id="emailInput" class="form-input" placeholder=" ">
+                <label class="floating-label">Username</label>
+            </div>
+
+            <!-- Password -->
+            <div class="input-group">
+                <input type="password" id="passwordInput" class="form-input" placeholder=" ">
+                <label class="floating-label">Password</label>
+            </div>
+
+            <div class="forgot-row">
+                <a href="#" class="forgot-link">Forgot your password?</a>
+            </div>
+
+            <button class="login-btn" onclick="handleLogin()">Log In</button>
+
+        </div>
+    </div>
+
+</div>
+
+<!-- Toast Notification -->
+<div id="toast" class="toast">
+    <span id="toastIcon" class="toast-icon"></span>
+    <span id="toastMsg" class="toast-msg"></span>
+</div>
+
+<script src="js/loginpage.js"></script>
+</body>
+</html>

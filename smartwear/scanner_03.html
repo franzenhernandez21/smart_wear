@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SCAN-03 — Dishwashing Station - SmartWear</title>
+    <link rel="stylesheet" href="css/detection_monitoring.css">
+    <style>
+        .no-data-state {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 64px 32px;
+            gap: 16px;
+            color: #94a3b8;
+        }
+        .no-data-icon { font-size: 48px; line-height: 1; }
+        .no-data-title { font-size: 16px; font-weight: 700; color: #64748b; }
+        .no-data-sub { font-size: 13px; color: #94a3b8; text-align: center; max-width: 280px; }
+
+        /* Offline warning banner */
+        .offline-banner {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background: linear-gradient(135deg, #fef2f2, #fee2e2);
+            border: 2px solid #fca5a5;
+            border-radius: 14px;
+            padding: 16px 20px;
+            margin-bottom: 0;
+        }
+        .offline-banner-icon { font-size: 28px; flex-shrink: 0; }
+        .offline-banner-title { font-size: 14px; font-weight: 700; color: #991b1b; margin-bottom: 2px; }
+        .offline-banner-sub { font-size: 13px; color: #b91c1c; }
+
+        /* current card */
+        .scanner-card.scanner-current-offline {
+            border-color: #ef4444;
+            background: linear-gradient(135deg, #fef2f2, #fee2e2);
+            box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15);
+        }
+
+        .feed-empty {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 48px 24px;
+            gap: 12px;
+            color: #94a3b8;
+        }
+        .feed-empty-icon { font-size: 36px; }
+        .feed-empty-label { font-size: 13px; font-weight: 600; color: #64748b; }
+        .feed-empty-sub { font-size: 12px; color: #94a3b8; text-align: center; }
+    </style>
+</head>
+<body>
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">
+                <div class="sidebar-logo-icon">
+                    <img src="icons/smartWear_logo.png" alt="Logo">
+                </div>
+                <div class="sidebar-logo-text">
+                    <div class="sidebar-title">SMART WEAR</div>
+                    <div class="sidebar-subtitle">Admin Dashboard</div>
+                </div>
+            </div>
+        </div>
+        <div class="sidebar-menu">
+            <a href="#" class="menu-item" data-page="dashboard.html" onclick="navigateTo('dashboard.html'); return false;">
+                <img src="icons/sidebar_dashboard_icon.png" alt="Dashboard" class="menu-item-icon">
+                <span>Dashboard</span>
+            </a>
+            <a href="#" class="menu-item" data-page="employee_management.html" onclick="navigateTo('employee_management.html'); return false;">
+                <img src="icons/sidebar_employee_icon.png" alt="Users" class="menu-item-icon">
+                <span>Crew Directory</span>
+            </a>
+            <a href="#" class="menu-item" data-page="ppe_management.html" onclick="navigateTo('ppe_management.html'); return false;">
+                <img src="icons/sidebar_ppe_icon.png" alt="PPE" class="menu-item-icon">
+                <span>Kitchen Gear</span>
+            </a>
+            <a href="#" class="menu-item active" data-page="detection_monitoring.html" onclick="navigateTo('detection_monitoring.html'); return false;">
+                <img src="icons/sidebar_scanner_icon.png" alt="Detection" class="menu-item-icon">
+                <span>Gear Scanner</span>
+            </a>
+            <a href="#" class="menu-item" data-page="wristbandComplianceTracking.html" onclick="navigateTo('wristbandComplianceTracking.html'); return false;">
+                <img src="icons/washing-hand.png" alt="PPE Sensor" class="menu-item-icon">
+                <span>Handwashing Log</span>
+            </a>
+        </div>
+        <div class="sidebar-footer">
+            <button class="logout-btn" onclick="window.location.href='loginpage.html'">
+                <img src="icons/logout_icon.png" alt="Logout" class="logout-icon">
+                <span>Logout</span>
+            </button>
+        </div>
+    </div>
+
+    <div class="main-wrapper" id="mainWrapper">
+
+        <div class="page-header-bar">
+            <div class="page-header">
+                <img src="icons/back_icon.png" alt="Back" class="back-btn" onclick="navigateTo('detection_monitoring.html')">
+                <div class="header-content">
+                    <h1 class="page-title">SCAN-03 — Dishwashing Station</h1>
+                    <p class="page-subtitle">PPE compliance monitoring · Dishwashing Station</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-content">
+
+            <!-- Offline warning banner -->
+            <div class="offline-banner">
+                <div class="offline-banner-icon">⚠️</div>
+                <div>
+                    <div class="offline-banner-title">Scanner Offline — SCAN-03</div>
+                    <div class="offline-banner-sub">Connection lost approximately 2 hours ago. No new data can be received until the device reconnects.</div>
+                </div>
+            </div>
+
+            <!-- Scanner Status Panel -->
+            <div class="scanner-panel">
+                <div class="section-header">
+                    <div class="section-icon section-icon-blue">
+                        <img src="icons/scanner2_icon.png" alt="Scanner">
+                    </div>
+                    <h2 class="section-title">Scanner Status Panel</h2>
+                </div>
+                <div class="scanner-grid">
+
+                    <!-- SCAN-01 -->
+                    <div class="scanner-card scanner-online scanner-clickable" onclick="navigateTo('detection_monitoring.html')">
+                        <div class="scanner-card-inner">
+                            <div class="scanner-header">
+                                <span class="status-dot status-online"></span>
+                                <span class="scanner-name">SCAN-01</span>
+                            </div>
+                            <div class="scanner-info">
+                                <img src="icons/location_icon.png" alt="Location" class="info-icon">
+                                <span>Location: Main Kitchen Entrance</span>
+                            </div>
+                            <div class="scanner-info">
+                                <img src="icons/scan_icon.png" alt="Scans" class="info-icon">
+                                <span>Today's Scans: 87</span>
+                            </div>
+                            <div class="scanner-goto">
+                                <span>View Logs</span>
+                                <span class="scanner-goto-arrow">→</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SCAN-02 -->
+                    <div class="scanner-card scanner-online scanner-clickable scanner-no-data" onclick="navigateTo('scanner_02.html')">
+                        <div class="scanner-card-inner">
+                            <div class="scanner-header">
+                                <span class="status-dot status-online"></span>
+                                <span class="scanner-name">SCAN-02</span>
+                            </div>
+                            <div class="scanner-info">
+                                <img src="icons/location_icon.png" alt="Location" class="info-icon">
+                                <span>Location: Raw Food Prep</span>
+                            </div>
+                            <div class="scanner-info">
+                                <img src="icons/timeGlass_icon.png" alt="Time" class="info-icon">
+                                <span>Last scan: 12 minutes ago</span>
+                            </div>
+                            <div class="scanner-goto">
+                                <span>View Logs</span>
+                                <span class="scanner-goto-arrow">→</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SCAN-03 — current page, offline highlighted -->
+                    <div class="scanner-card scanner-offline scanner-current-offline">
+                        <div class="scanner-card-inner">
+                            <div class="scanner-header">
+                                <span class="status-dot status-offline"></span>
+                                <span class="scanner-name">SCAN-03</span>
+                                <span class="offline-badge">Offline</span>
+                            </div>
+                            <div class="scanner-info">
+                                <img src="icons/location_icon.png" alt="Location" class="info-icon">
+                                <span>Location: Dishwashing Station</span>
+                            </div>
+                            <div class="scanner-info">
+                                <img src="icons/warning2_icon.png" alt="Alert" class="info-icon">
+                                <span>Connection lost 2 hours ago</span>
+                            </div>
+                            <div class="scanner-goto" style="color:#ef4444;opacity:0.5;cursor:default;">
+                                <span>Currently Viewing</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Content Grid -->
+            <div class="content-grid">
+                <div class="entry-logs">
+                    <div class="logs-header">
+                        <div class="logs-title-section">
+                            <img src="icons/timeCheck_icon.png" alt="Time" class="title-icon">
+                            <div>
+                                <h3 class="logs-title">Real-Time Entry Logs</h3>
+                                <p class="logs-subtitle">SCAN-03 · Dishwashing Station</p>
+                            </div>
+                        </div>
+                        <span class="entry-percentage" style="background:#fee2e2;color:#991b1b;">Offline</span>
+                    </div>
+
+                    <div class="table-scroll">
+                        <table class="logs-table">
+                            <colgroup>
+                                <col style="width: 90px;">
+                                <col style="width: 190px;">
+                                <col style="width: 150px;">
+                                <col style="width: 110px;">
+                                <col style="width: 120px;">
+                                <col style="width: 110px;">
+                            </colgroup>
+                            <thead>
+                                <tr>
+                                    <th>Time</th>
+                                    <th>Employee</th>
+                                    <th>Zone</th>
+                                    <th>PPE Status</th>
+                                    <th>Entry Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td colspan="6" style="padding:0;border:none;">
+                                        <div class="no-data-state">
+                                            <div class="no-data-icon">🔌</div>
+                                            <div class="no-data-title">SCAN-03 is offline</div>
+                                            <div class="no-data-sub">No data can be received while the scanner is disconnected. Previous logs will appear here once it reconnects.</div>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="new-entries-note" style="background:#fef2f2;border-top-color:#fecaca;">
+                        <img src="icons/warning_icon.png" alt="Alert" class="note-icon">
+                        Scanner offline — entries cannot be recorded
+                    </div>
+                </div>
+
+                <div class="live-feed">
+                    <div class="feed-header">
+                        <div class="feed-icon" style="background:linear-gradient(135deg,#f87171,#ef4444);">
+                            <img src="icons/live_icon.png" alt="Live">
+                        </div>
+                        <h3 class="feed-title">Live Feed Panel</h3>
+                    </div>
+                    <div class="feed-items">
+                        <div class="feed-empty">
+                            <div class="feed-empty-icon">🔌</div>
+                            <div class="feed-empty-label">Scanner offline</div>
+                            <div class="feed-empty-sub">Live feed unavailable while SCAN-03 is disconnected.</div>
+                        </div>
+                    </div>
+                    <a href="detection_monitoring.html" class="view-all-link">
+                        ← Back to SCAN-01 (Main Entrance)
+                        <img src="icons/viewEye_icon.png" alt="Arrow">
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function navigateTo(page) { window.location.href = page; }
+
+        const sidebar = document.getElementById("sidebar");
+        const mainWrapper = document.getElementById("mainWrapper");
+        if (sidebar && mainWrapper) {
+            sidebar.addEventListener("mouseleave", () => {
+                sidebar.classList.add("collapsed");
+                mainWrapper.classList.add("expanded");
+            });
+            sidebar.addEventListener("mouseenter", () => {
+                sidebar.classList.remove("collapsed");
+                mainWrapper.classList.remove("expanded");
+            });
+        }
+    </script>
+</body>
+</html>
